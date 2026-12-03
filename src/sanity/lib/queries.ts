@@ -19,7 +19,7 @@ const uitverkocht = /* groq */ `uitverkochtDonderdag, uitverkochtVrijdag, uitver
 /** De eerstvolgende voorstelling (voor homepagina en ticketknop). */
 export const KOMENDE_VOORSTELLING_QUERY = defineQuery(`
   *[_type == "voorstelling" && defined(slug.current) && eersteSpeeldag >= $grens]
-    | order(eersteSpeeldag asc)[0] {
+    | order(eersteSpeeldag asc, _createdAt asc)[0] {
       ${voorstellingKort}, genre, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, ${uitverkocht},
       spelers[]->{${spelerVelden}}
     }
@@ -28,7 +28,7 @@ export const KOMENDE_VOORSTELLING_QUERY = defineQuery(`
 /** Enkel de ticketlink voor de knop in de header. */
 export const TICKETLINK_QUERY = defineQuery(`
   *[_type == "voorstelling" && defined(slug.current) && eersteSpeeldag >= $grens]
-    | order(eersteSpeeldag asc)[0] { ticketLink, titel, ${uitverkocht} }
+    | order(eersteSpeeldag asc, _createdAt asc)[0] { ticketLink, titel, ${uitverkocht} }
 `)
 
 /** Alle gespeelde voorstellingen, nieuwste eerst. */
