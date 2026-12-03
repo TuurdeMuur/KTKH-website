@@ -1,0 +1,38 @@
+{
+  "name": "ktkh-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "typegen": "sanity schema extract && sanity typegen generate"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.0",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/locale-nl-nl": "^1.1.40",
+    "@sanity/ui": "^4.4.14",
+    "@sanity/vision": "^6.27.0",
+    "next": "^16.5.0",
+    "next-sanity": "^13.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "js-yaml@3": "3.15.2",
+    "ws@8": "^8.23.1",
+    "smol-toml": "^1.9.1",
+    "tar@7": "^8.1.0",
+    "minimatch@10": "^11.0.10"
+  }
+}
