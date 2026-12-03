@@ -6,6 +6,7 @@ import {UsersIcon} from '@sanity/icons/Users'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {EnvelopeIcon} from '@sanity/icons/Envelope'
+import {HomeIcon} from '@sanity/icons/Home'
 
 import {grensKomend} from '../lib/speeldata'
 
@@ -75,6 +76,10 @@ export const structure: StructureResolver = (S) => {
         .child(S.documentTypeList('speler').title('Alle spelers')),
       S.divider(),
       // Pagina's waarvan er maar één bestaat: meteen het formulier openen.
+      S.listItem()
+        .title('Homepagina (als er geen stuk is)')
+        .icon(HomeIcon)
+        .child(S.document().schemaType('homepagina').documentId('homepagina').title('Homepagina')),
       S.listItem()
         .title('Over ons')
         .icon(InfoOutlineIcon)

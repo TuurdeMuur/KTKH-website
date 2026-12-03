@@ -222,7 +222,7 @@ img { max-width: 100%; }
 .footer__nav a { color: var(--kleur-tekst); text-decoration: none; text-transform: uppercase; font-weight: 700; font-size: 0.75rem; }
 .footer__klein { color: var(--kleur-zacht); font-size: 0.75rem; margin: 0; }
 
-.dev-hint { margin: 2rem auto 0; max-width: 560px; text-align: left; font-size: 0.85rem; background: #fff8db; border: 1px dashed #c9a100; padding: 1rem; border-radius: var(--radius); }
+.dev-hint { margin: 0 auto 2rem; max-width: 560px; text-align: left; font-size: 0.85rem; background: #fff8db; border: 1px dashed #c9a100; padding: 1rem; border-radius: var(--radius); }
 
 /* Fotoalbum */
 .fotoalbum { margin-top: 2rem; }
@@ -264,3 +264,19 @@ img { max-width: 100%; }
 .archief-jaren a:hover { border-color: var(--kleur-tekst); }
 .archief-jaar { margin-bottom: 2.75rem; scroll-margin-top: 90px; }
 .archief-jaar__titel { font-size: 1.1rem; margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid; border-image: linear-gradient(90deg, var(--kleur-rood) 50%, var(--kleur-blauw) 50%) 1; display: inline-block; }
+
+/* Homepagina zonder komend stuk */
+.home-leeg { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+.welkom { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 760px) { .welkom:has(.welkom__foto) { grid-template-columns: 1fr 1fr; } }
+.welkom__foto { width: 100%; height: auto; border-radius: var(--radius); }
+.aankondiging {
+  display: flex; gap: 1rem; align-items: flex-start; padding: 1.25rem 1.5rem; background: var(--kleur-vlak);
+  border-left: 6px solid; border-image: linear-gradient(180deg, var(--kleur-rood) 50%, var(--kleur-blauw) 50%) 1;
+}
+.aankondiging__icoon { font-size: 1.75rem; flex-shrink: 0; color: var(--kleur-knop); }
+.aankondiging__tekst { margin: 0; font-weight: 700; text-transform: uppercase; font-size: 1rem; }
+.aankondiging__volg { margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; font-size: 0.9rem; }
+.aankondiging__volg a { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; }
+.archief--recent { grid-template-columns: repeat(2, 1fr); margin-bottom: 1.5rem; }
+@media (min-width: 760px) { .archief--recent { grid-template-columns: repeat(4, 1fr); } }

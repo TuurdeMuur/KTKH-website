@@ -69,3 +69,10 @@ export type OverOns = {
   afbeelding?: SanityImage
   tekst?: PortableTextBlock[]
 }
+
+export type Homepagina = {
+  welkomTitel?: string
+  welkomTekst?: PortableTextBlock[]
+  afbeelding?: SanityImage
+  aankondiging?: string
+}

@@ -61,3 +61,14 @@ export const INSTELLINGEN_QUERY = defineQuery(`
 export const OVER_ONS_QUERY = defineQuery(`
   *[_id == "overOns"][0] { titel, afbeelding, tekst }
 `)
+
+/** Teksten voor de homepagina zonder komend stuk. */
+export const HOMEPAGINA_QUERY = defineQuery(`
+  *[_id == "homepagina"][0] { welkomTitel, welkomTekst, afbeelding, aankondiging }
+`)
+
+/** De laatste 4 gespeelde stukken. */
+export const RECENT_ARCHIEF_QUERY = defineQuery(`
+  *[_type == "voorstelling" && defined(slug.current) && eersteSpeeldag < $grens]
+    | order(eersteSpeeldag desc)[0...4] { ${voorstellingKort} }
+`)
