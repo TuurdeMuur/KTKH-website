@@ -98,3 +98,18 @@ export const InstagramIcoon = ({className}: P) => (
     />
   </svg>
 )
+
+export const KlokIcoon = ({className}: P) => (
+  <svg {...basis} viewBox="0 0 24 24" className={className}>
+    <path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1 5v6l5 3 1-1.7-4-2.4V7h-2Z" />
+  </svg>
+)
+
+export const LocatieIcoon = ({className}: P) => (
+  <svg {...basis} viewBox="0 0 24 24" className={className}>
+    <path
+      fill="currentColor"
+      d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"
+    />
+  </svg>
+)
