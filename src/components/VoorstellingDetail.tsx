@@ -130,9 +130,19 @@ export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voor
               ))}
             </ul>
             {voorstelling.slug && (
-              <a href={`/api/agenda/${voorstelling.slug}`} className="agenda-link" download>
-                <KalenderIcoon /> Zet in je agenda
-              </a>
+              <details className="agenda">
+                <summary className="agenda-link">
+                  <KalenderIcoon /> Zet in je agenda
+                </summary>
+                <div className="agenda__menu">
+                  <p className="agenda__vraag">Welke avond kom je?</p>
+                  {dagLabels.map((d, i) => (
+                    <a key={d.datum} href={`/api/agenda/${voorstelling.slug}?dag=${i}`} download>
+                      {d.lang}
+                    </a>
+                  ))}
+                </div>
+              </details>
             )}
           </div>
         )}

@@ -313,7 +313,8 @@ img { max-width: 100%; }
 }
 .speeldag--uitverkocht { border-color: var(--kleur-rand); color: var(--kleur-zacht); background: var(--kleur-vlak); }
 .speeldag__status { background: var(--kleur-knop); color: #fff; font-size: 0.65rem; padding: 0.1rem 0.35rem; border-radius: 2px; }
-.agenda-link { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; color: var(--kleur-tekst); }
+.agenda { position: relative; }
+.agenda-link { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; color: var(--kleur-tekst); }
 .agenda-link:hover { color: var(--kleur-knop); }
 
 /* Poster: kleiner op mobiel, groter op desktop */
@@ -324,3 +325,14 @@ img { max-width: 100%; }
   .speeldag { padding: 0.25rem 0.4rem; font-size: 0.68rem; gap: 0.3rem; }
   .speeldag__status { font-size: 0.6rem; padding: 0.1rem 0.25rem; }
 }
+
+.agenda-link::-webkit-details-marker { display: none; }
+.agenda-link { text-decoration: underline; }
+.agenda__menu {
+  position: absolute; z-index: 10; top: calc(100% + 0.4rem); left: 0; min-width: 240px;
+  background: #fff; border: 1px solid var(--kleur-rand); border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); padding: 0.5rem; display: flex; flex-direction: column;
+}
+.agenda__vraag { margin: 0.25rem 0.5rem 0.4rem; font-size: 0.75rem; color: var(--kleur-zacht); font-weight: 700; text-transform: uppercase; }
+.agenda__menu a { padding: 0.5rem; border-radius: var(--radius); color: var(--kleur-tekst); text-decoration: none; font-size: 0.9rem; }
+.agenda__menu a:hover { background: var(--kleur-vlak); }

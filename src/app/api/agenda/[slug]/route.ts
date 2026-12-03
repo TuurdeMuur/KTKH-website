@@ -1,5 +1,6 @@
 /**
- * "Zet in je agenda": geeft een .ics-bestand met de drie speeldagen van een voorstelling.
+ * "Zet in je agenda": geeft een .ics-bestand voor één voorstellingsavond.
+ * ?dag=0 (donderdag), 1 (vrijdag) of 2 (zaterdag). Zonder ?dag krijg je alle drie.
  * Werkt met Google Agenda, Apple Agenda, Outlook…
  */
 import {client} from '@/sanity/lib/client'
@@ -29,7 +30,7 @@ function escape(tekst: string) {
   return tekst.replace(/[\\,;]/g, (c) => `\\${c}`).replace(/\n/g, '\\n')
 }
 
-export async function GET(_req: Request, {params}: {params: Promise<{slug: string}>}) {
+export async function GET(req: Request, {params}: {params: Promise<{slug: string}>}) {
   const {slug} = await params
   const v = await client.fetch<{
     titel: string
@@ -42,7 +43,15 @@ export async function GET(_req: Request, {params}: {params: Promise<{slug: strin
 
   const uur = v.aanvangsuur || '20:00'
   const nu = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
-  const events = speeldagen(v.eersteSpeeldag).map((datum) => {
+  const dagParam = new URL(req.url).searchParams.get('dag')
+  const dagIndex = dagParam === null ? null : Number(dagParam)
+  if (dagIndex !== null && ![0, 1, 2].includes(dagIndex)) {
+    return new Response('Ongeldige dag', {status: 400})
+  }
+  const dagen = speeldagen(v.eersteSpeeldag)
+  const gekozen = dagIndex === null ? dagen : [dagen[dagIndex]]
+
+  const events = gekozen.map((datum) => {
     const start = naarUtc(datum, uur)
     return [
       'BEGIN:VEVENT',
@@ -66,7 +75,7 @@ export async function GET(_req: Request, {params}: {params: Promise<{slug: strin
   return new Response(ics, {
     headers: {
       'Content-Type': 'text/calendar; charset=utf-8',
-      'Content-Disposition': `attachment; filename="ktkh-${slug}.ics"`,
+      'Content-Disposition': `attachment; filename="ktkh-${slug}${dagIndex === null ? '' : `-${gekozen[0]}`}.ics"`,
     },
   })
 }
