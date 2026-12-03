@@ -19,6 +19,8 @@ export type Speler = {
   foto?: SanityImage
   status?: 'actief' | 'nonactief'
   redenNonActief?: 'gestopt' | 'overleden'
+  /** Rol in een bepaalde voorstelling (enkel binnen een voorstelling) */
+  rol?: string
 }
 
 export type VoorstellingKort = {
@@ -48,6 +50,7 @@ export type Voorstelling = VoorstellingKort & Uitverkocht & {
   intro?: PortableTextBlock[]
   ticketLink?: string
   spelers?: (Speler | null)[]
+  fotos?: (SanityImage & {_key: string; onderschrift?: string; fotograaf?: string})[]
 }
 
 export type Instellingen = {

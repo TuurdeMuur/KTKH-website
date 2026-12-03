@@ -163,11 +163,48 @@ export const voorstelling = defineType({
       validation: (rule) => rule.required().warning('Zonder poster ziet de voorstelling er wat leeg uit.'),
     }),
     defineField({
+      name: 'fotos',
+      title: "Foto's",
+      type: 'array',
+      description:
+        "Sleep meerdere foto's tegelijk in dit vak om ze allemaal in één keer op te laden. " +
+        'Je kan de volgorde aanpassen door ze te verslepen.',
+      options: {layout: 'grid'},
+      of: [
+        defineArrayMember({
+          type: 'image',
+          options: {hotspot: true},
+          fields: [
+            defineField({name: 'onderschrift', title: 'Onderschrift', type: 'string'}),
+            defineField({name: 'fotograaf', title: 'Fotograaf', type: 'string'}),
+          ],
+        }),
+      ],
+    }),
+    defineField({
       name: 'spelers',
       title: 'Spelers',
       type: 'array',
-      description: 'Vink de spelers aan die meespelen.',
-      of: [defineArrayMember({type: 'reference', to: [{type: 'speler'}]})],
+      description: 'Vink de spelers aan die meespelen. Vul eventueel hun rol in.',
+      of: [
+        defineArrayMember({
+          name: 'castlid',
+          title: 'Speler',
+          type: 'object',
+          fields: [
+            defineField({name: 'speler', title: 'Speler', type: 'reference', to: [{type: 'speler'}]}),
+            defineField({name: 'rol', title: 'Rol', type: 'string'}),
+          ],
+          preview: {
+            select: {voornaam: 'speler.voornaam', achternaam: 'speler.achternaam', rol: 'rol', media: 'speler.foto'},
+            prepare: ({voornaam, achternaam, rol, media}) => ({
+              title: [voornaam, achternaam].filter(Boolean).join(' '),
+              subtitle: rol,
+              media,
+            }),
+          },
+        }),
+      ],
       components: {input: SpelersChecklistInput},
     }),
   ],

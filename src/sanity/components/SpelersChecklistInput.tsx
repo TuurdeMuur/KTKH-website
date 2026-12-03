@@ -36,7 +36,8 @@ type SpelerOptie = {
   concept?: boolean
 }
 
-type SpelerReferentie = Reference & {_key: string}
+/** Eén lid van de cast: verwijzing naar de speler + (optioneel) de rol in dit stuk. */
+type CastLid = {_key: string; _type: 'castlid'; speler?: Reference; rol?: string}
 
 // Ook concepten ophalen, zodat we kunnen tonen dat een speler eerst gepubliceerd moet worden.
 const SPELERS_QUERY = `*[_type == "speler"]
@@ -70,7 +71,7 @@ function nieuweKey() {
 
 export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
   const {onChange, readOnly} = props
-  const value = (props.value ?? []) as SpelerReferentie[]
+  const value = (props.value ?? []) as CastLid[]
 
   const client = useClient({apiVersion})
   const imageBuilder = useMemo(() => createImageUrlBuilder(client), [client])
@@ -95,7 +96,10 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
     return () => window.removeEventListener('focus', laadSpelers)
   }, [laadSpelers])
 
-  const geselecteerd = useMemo(() => new Set(value.map((item) => item._ref)), [value])
+  const geselecteerd = useMemo(
+    () => new Map(value.filter((item) => item.speler?._ref).map((item) => [item.speler!._ref, item])),
+    [value],
+  )
 
   const zichtbaar = useMemo(() => {
     if (!spelers) return []
@@ -110,15 +114,25 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
 
   const toggle = useCallback(
     (spelerId: string) => {
-      let nieuw: SpelerReferentie[]
+      let nieuw: CastLid[]
       if (geselecteerd.has(spelerId)) {
-        nieuw = value.filter((item) => item._ref !== spelerId)
+        nieuw = value.filter((item) => item.speler?._ref !== spelerId)
       } else {
-        nieuw = [...value, {_type: 'reference', _ref: spelerId, _key: nieuweKey()}]
+        nieuw = [
+          ...value,
+          {_type: 'castlid', _key: nieuweKey(), speler: {_type: 'reference', _ref: spelerId}},
+        ]
       }
       onChange(nieuw.length ? set(nieuw) : unset())
     },
     [geselecteerd, value, onChange],
+  )
+
+  const zetRol = useCallback(
+    (key: string, rol: string) => {
+      onChange(set(rol, [{_key: key}, 'rol']))
+    },
+    [onChange],
   )
 
   if (spelers === null) {
@@ -175,9 +189,10 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
           </Text>
         </Card>
       ) : (
-        <Grid gridTemplateColumns={[1, 2, 3]} gap={2}>
+        <Grid gridTemplateColumns={[1, 2]} gap={2}>
           {zichtbaar.map((s) => {
-            const aan = geselecteerd.has(s._id)
+            const lid = geselecteerd.get(s._id)
+            const aan = Boolean(lid)
             // Een speler die nog nooit gepubliceerd werd, kan je nog niet koppelen.
             const uit = Boolean(readOnly) || (s.concept && !aan)
             const naam = [s.voornaam, s.achternaam].filter(Boolean).join(' ') || 'Naamloos'
@@ -187,32 +202,43 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
             return (
               <Card
                 key={s._id}
-                as="label"
                 padding={2}
                 radius={2}
                 border
                 tone={aan ? 'positive' : 'default'}
-                style={{cursor: uit ? 'default' : 'pointer', opacity: s.concept && !aan ? 0.6 : 1}}
+                style={{opacity: s.concept && !aan ? 0.6 : 1}}
               >
-                <Flex align="center" gap={3}>
-                  <Checkbox checked={aan} disabled={uit} onChange={() => !uit && toggle(s._id)} />
-                  <Avatar src={foto} initials={initialen(s)} size={1} />
-                  <Stack gap={2} flex={1}>
-                    <Text size={1} weight={aan ? 'semibold' : 'regular'} textOverflow="ellipsis">
-                      {naam}
-                    </Text>
-                    {s.concept && (
-                      <Text size={0} muted>
-                        Nog niet gepubliceerd
+                <Stack gap={2}>
+                  <Flex as="label" align="center" gap={3} style={{cursor: uit ? 'default' : 'pointer'}}>
+                    <Checkbox checked={aan} disabled={uit} onChange={() => !uit && toggle(s._id)} />
+                    <Avatar src={foto} initials={initialen(s)} size={1} />
+                    <Stack gap={2} flex={1}>
+                      <Text size={1} weight={aan ? 'semibold' : 'regular'} textOverflow="ellipsis">
+                        {naam}
                       </Text>
-                    )}
-                    {s.status === 'nonactief' && (
-                      <Text size={0} muted>
-                        {s.redenNonActief === 'overleden' ? 'Overleden' : 'Gestopt'}
-                      </Text>
-                    )}
-                  </Stack>
-                </Flex>
+                      {s.concept && (
+                        <Text size={0} muted>
+                          Nog niet gepubliceerd
+                        </Text>
+                      )}
+                      {s.status === 'nonactief' && (
+                        <Text size={0} muted>
+                          {s.redenNonActief === 'overleden' ? 'Overleden' : 'Gestopt'}
+                        </Text>
+                      )}
+                    </Stack>
+                  </Flex>
+                  {lid && (
+                    <TextInput
+                      fontSize={1}
+                      padding={2}
+                      placeholder="Rol (optioneel), bv. Kolonel Mosterd"
+                      value={lid.rol ?? ''}
+                      readOnly={readOnly}
+                      onChange={(e) => zetRol(lid._key, e.currentTarget.value)}
+                    />
+                  )}
+                </Stack>
               </Card>
             )
           })}

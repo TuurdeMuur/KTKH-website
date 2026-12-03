@@ -1,7 +1,9 @@
 import Image from 'next/image'
 
 import {InfoIcoon, KalenderIcoon, KlapbordIcoon, MaskersIcoon, PenIcoon, TicketIcoon} from './Icons'
+import {Fotoalbum} from './Fotoalbum'
 import {Poster} from './Poster'
+import {Ticketbalk} from './Ticketbalk'
 import {Tekst} from './Tekst'
 import {urlFor} from '@/sanity/lib/image'
 import {isVolledigUitverkocht, type Speler, type Voorstelling} from '@/sanity/lib/types'
@@ -11,7 +13,7 @@ import {DAGNAMEN, datumRegel, formatDag, isVoorbij, speeldagen} from '@/lib/spee
 export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voorstelling; priority?: boolean}) {
   const {titel, eersteSpeeldag, genre, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, poster} =
     voorstelling
-  const spelers = (voorstelling.spelers ?? []).filter((s): s is Speler => Boolean(s))
+  const spelers = (voorstelling.spelers ?? []).filter((s): s is Speler => Boolean(s?._id))
   const voorbij = isVoorbij(eersteSpeeldag)
   const dagUitverkocht = voorbij
     ? [false, false, false]
@@ -99,7 +101,9 @@ export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voor
           )
         )}
 
-        <div className="knoppen knoppen--mobiel">{knoppen(true)}</div>
+        <div className="knoppen knoppen--mobiel" id="knoppen-mobiel">
+          {knoppen(true)}
+        </div>
 
         <Tekst value={intro} />
 
@@ -139,6 +143,7 @@ export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voor
                     {naam}
                     {s.redenNonActief === 'overleden' && ' †'}
                   </span>
+                  {s.rol && <span className="acteur__rol">{s.rol}</span>}
                 </li>
               )
             })}
@@ -161,6 +166,11 @@ export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voor
           )}
         </section>
       )}
+
+      {voorstelling.fotos && voorstelling.fotos.length > 0 && (
+        <Fotoalbum fotos={voorstelling.fotos.filter((f) => f.asset)} titel={titel} />
+      )}
+      {toonTickets && ticketLink && <Ticketbalk href={ticketLink} doelId="knoppen-mobiel" />}
     </article>
   )
 }

@@ -22,7 +22,8 @@ export const KOMENDE_VOORSTELLING_QUERY = defineQuery(`
   *[_type == "voorstelling" && defined(slug.current) && eersteSpeeldag >= $grens]
     | order(eersteSpeeldag asc, _createdAt asc)[0] {
       ${voorstellingKort}, genre, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, ${uitverkocht},
-      spelers[]->{${spelerVelden}}
+      spelers[defined(speler._ref)]{ rol, ...speler->{${spelerVelden}} },
+      fotos[]{ ..., "afmetingen": asset->metadata.dimensions { width, height }, "lqip": asset->metadata.lqip }
     }
 `)
 
@@ -42,7 +43,8 @@ export const ARCHIEF_QUERY = defineQuery(`
 export const VOORSTELLING_QUERY = defineQuery(`
   *[_type == "voorstelling" && slug.current == $slug][0] {
     ${voorstellingKort}, genre, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, ${uitverkocht},
-    spelers[]->{${spelerVelden}}
+    spelers[defined(speler._ref)]{ rol, ...speler->{${spelerVelden}} },
+    fotos[]{ ..., "afmetingen": asset->metadata.dimensions { width, height }, "lqip": asset->metadata.lqip }
   }
 `)
 
