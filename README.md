@@ -92,7 +92,7 @@ De website bewaart pagina's in een cache en vernieuwt die sowieso elk uur (zo sc
 
 ### 7. Leden uitnodigen
 
-<https://www.sanity.io/manage> → jouw project → **Members** → **Invite members**. Geef leden de rol **Editor**: dan kunnen ze inhoud toevoegen en publiceren, maar geen instellingen wijzigen. (Het gratis plan van Sanity laat een beperkt aantal gebruikers toe; check de actuele limiet op hun prijspagina.)
+Administrators zien in de Studio bovenaan een tab **Beheerders** met uitleg over de rollen en een knop die rechtstreeks naar het ledenbeheer van Sanity gaat. Of handmatig: <https://www.sanity.io/manage> → jouw project → **Members** → **Invite members**. Geef leden de rol **Editor**: dan kunnen ze inhoud toevoegen en publiceren, maar geen instellingen wijzigen. (Het gratis plan van Sanity laat een beperkt aantal gebruikers toe; check de actuele limiet op hun prijspagina.)
 
 ---
 
