@@ -1,5 +1,6 @@
 import {HomeZonderVoorstelling} from '@/components/HomeZonderVoorstelling'
 import {VoorstellingDetail} from '@/components/VoorstellingDetail'
+import {VorigeStukken} from '@/components/VorigeStukken'
 import {sanityFetch} from '@/sanity/lib/client'
 import {
   HOMEPAGINA_QUERY,
@@ -7,7 +8,7 @@ import {
   KOMENDE_VOORSTELLING_QUERY,
   RECENT_ARCHIEF_QUERY,
 } from '@/sanity/lib/queries'
-import type {Homepagina, Instellingen, Voorstelling, VoorstellingKort} from '@/sanity/lib/types'
+import type {Homepagina, Instellingen, Voorstelling, VoorstellingKort, VoorstellingRecent} from '@/sanity/lib/types'
 import {grensKomend} from '@/lib/speeldata'
 import {voorstellingMetadata} from '@/lib/metadata'
 
@@ -45,9 +46,12 @@ export default async function HomePage() {
     )
   }
 
+  const recent = await sanityFetch<VoorstellingRecent[]>(RECENT_ARCHIEF_QUERY, {grens: grensKomend()})
+
   return (
     <>
       <VoorstellingDetail voorstelling={komend} priority />
+      <VorigeStukken stukken={recent} />
     </>
   )
 }

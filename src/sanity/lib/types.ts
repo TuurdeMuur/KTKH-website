@@ -76,3 +76,11 @@ export type Homepagina = {
   afbeelding?: SanityImage
   aankondiging?: string
 }
+
+/** Archiefstuk met wat extra info om in de kijker te zetten. */
+export type VoorstellingRecent = VoorstellingKort & {
+  genre?: string
+  schrijver?: string
+  regisseur?: string
+  introTekst?: string
+}

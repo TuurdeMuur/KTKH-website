@@ -70,5 +70,5 @@ export const HOMEPAGINA_QUERY = defineQuery(`
 /** De laatste 4 gespeelde stukken. */
 export const RECENT_ARCHIEF_QUERY = defineQuery(`
   *[_type == "voorstelling" && defined(slug.current) && eersteSpeeldag < $grens]
-    | order(eersteSpeeldag desc)[0...4] { ${voorstellingKort} }
+    | order(eersteSpeeldag desc)[0...4] { ${voorstellingKort}, genre, schrijver, regisseur, "introTekst": pt::text(intro) }
 `)
