@@ -35,9 +35,11 @@ export default async function VoorstellingPage({params}: Props) {
 
   return (
     <>
-      <p className="label">
-        {isVoorbij(voorstelling.eersteSpeeldag) ? <Link href="/archief">← Archief</Link> : 'Voorstelling'}
-      </p>
+      {isVoorbij(voorstelling.eersteSpeeldag) && (
+        <p className="terug">
+          <Link href="/archief">← Archief</Link>
+        </p>
+      )}
       <VoorstellingDetail voorstelling={voorstelling} priority />
     </>
   )

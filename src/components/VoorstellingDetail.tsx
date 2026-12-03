@@ -1,42 +1,109 @@
 import Image from 'next/image'
-import {PortableText} from 'next-sanity'
 
+import {InfoIcoon, KalenderIcoon, KlapbordIcoon, MaskersIcoon, PenIcoon, TicketIcoon} from './Icons'
 import {Poster} from './Poster'
+import {Tekst} from './Tekst'
 import {urlFor} from '@/sanity/lib/image'
 import {isVolledigUitverkocht, type Speler, type Voorstelling} from '@/sanity/lib/types'
-import {DAGNAMEN, formatDag, isVoorbij, speeldagen} from '@/lib/speeldata'
+import {DAGNAMEN, datumRegel, formatDag, isVoorbij, speeldagen} from '@/lib/speeldata'
 
 /** Alle info van een voorstelling. Gebruikt op de homepagina én op de detailpagina. */
 export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voorstelling; priority?: boolean}) {
-  const {titel, eersteSpeeldag, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, poster} = voorstelling
+  const {titel, eersteSpeeldag, genre, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, poster} =
+    voorstelling
   const spelers = (voorstelling.spelers ?? []).filter((s): s is Speler => Boolean(s))
   const voorbij = isVoorbij(eersteSpeeldag)
-  const dagUitverkocht = [
-    voorstelling.uitverkochtDonderdag,
-    voorstelling.uitverkochtVrijdag,
-    voorstelling.uitverkochtZaterdag,
-  ]
+  const dagUitverkocht = voorbij
+    ? [false, false, false]
+    : [voorstelling.uitverkochtDonderdag, voorstelling.uitverkochtVrijdag, voorstelling.uitverkochtZaterdag].map(
+        Boolean,
+      )
+  const allesUitverkocht = !voorbij && isVolledigUitverkocht(voorstelling)
+  const toonTickets = !voorbij && !allesUitverkocht && Boolean(ticketLink)
+  const {dagen, staart} = datumRegel(eersteSpeeldag)
+  const uitverkochteDagen = speeldagen(eersteSpeeldag)
+    .map((datum, i) => (dagUitverkocht[i] ? formatDag(datum, DAGNAMEN[i]) : null))
+    .filter(Boolean)
+
+  const knoppen = (metCast: boolean) => (
+    <>
+      {toonTickets && (
+        <a href={ticketLink} className="knop" target="_blank" rel="noopener noreferrer">
+          <TicketIcoon /> Bestel tickets
+        </a>
+      )}
+      {metCast && spelers.length > 0 && (
+        <a href="#cast" className="knop knop--rand">
+          <InfoIcoon /> Ontdek de cast &amp; crew
+        </a>
+      )}
+    </>
+  )
 
   return (
     <article className="voorstelling">
       <div className="voorstelling__poster">
-        <Poster poster={poster} titel={titel} breedte={800} sizes="(max-width: 800px) 100vw, 400px" priority={priority} />
+        <Poster poster={poster} titel={titel} breedte={800} sizes="(max-width: 800px) 90vw, 360px" priority={priority} />
       </div>
 
       <div className="voorstelling__info">
-        <h1>{titel}</h1>
-        <ul className="speeldagen">
-          {speeldagen(eersteSpeeldag).map((datum, i) => {
-            const uitverkocht = !voorbij && Boolean(dagUitverkocht[i])
-            return (
-              <li key={datum} className={uitverkocht ? 'speeldag speeldag--uitverkocht' : 'speeldag'}>
-                <span className="speeldag__datum">{formatDag(datum, DAGNAMEN[i])}</span>
-                {uitverkocht && <span className="badge">Uitverkocht</span>}
-              </li>
-            )
-          })}
+        <p className="datumregel">
+          <KalenderIcoon className="datumregel__icoon" />
+          <span>
+            {dagen.map((dag, i) => (
+              <span key={i}>
+                {i > 0 && <span className="datumregel__streep"> | </span>}
+                <span
+                  className={dagUitverkocht[i] ? 'datumregel__dag datumregel__dag--uitverkocht' : 'datumregel__dag'}
+                  title={dagUitverkocht[i] ? 'Uitverkocht' : undefined}
+                >
+                  {dag}
+                </span>
+              </span>
+            ))}{' '}
+            {staart}
+          </span>
+        </p>
+
+        <h1 className="voorstelling__titel">{titel}</h1>
+
+        <ul className="kenmerken">
+          {genre && (
+            <li>
+              <MaskersIcoon className="kenmerken__icoon" />
+              <span className="sr-only">Genre: </span>
+              {genre}
+            </li>
+          )}
+          {schrijver && (
+            <li>
+              <PenIcoon className="kenmerken__icoon" />
+              <span className="sr-only">Schrijver: </span>
+              {schrijver}
+            </li>
+          )}
+          {regisseur && (
+            <li>
+              <KlapbordIcoon className="kenmerken__icoon" />
+              <span className="sr-only">Regie: </span>
+              {regisseur}
+            </li>
+          )}
         </ul>
-        {(aanvangsuur || locatie) && (
+
+        {allesUitverkocht ? (
+          <p className="melding">Alle voorstellingen zijn uitverkocht.</p>
+        ) : (
+          uitverkochteDagen.length > 0 && (
+            <p className="melding">Uitverkocht: {uitverkochteDagen.join(' en ')}.</p>
+          )
+        )}
+
+        <div className="knoppen knoppen--mobiel">{knoppen(true)}</div>
+
+        <Tekst value={intro} />
+
+        {!voorbij && (aanvangsuur || locatie) && (
           <p className="praktisch">
             {aanvangsuur && <>Telkens om {aanvangsuur}</>}
             {aanvangsuur && locatie && ' · '}
@@ -44,70 +111,54 @@ export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voor
           </p>
         )}
 
-        <dl className="credits">
-          {schrijver && (
-            <>
-              <dt>Schrijver</dt>
-              <dd>{schrijver}</dd>
-            </>
-          )}
-          {regisseur && (
-            <>
-              <dt>Regie</dt>
-              <dd>{regisseur}</dd>
-            </>
-          )}
-        </dl>
-
-        {intro && intro.length > 0 && (
-          <div className="intro">
-            <PortableText value={intro} />
-          </div>
-        )}
-
-        {!voorbij &&
-          (isVolledigUitverkocht(voorstelling) ? (
-            <p className="uitverkocht-melding">Alle voorstellingen zijn uitverkocht.</p>
-          ) : (
-            ticketLink && (
-              <p>
-                <a href={ticketLink} className="button button--groot" target="_blank" rel="noopener noreferrer">
-                  Koop tickets
-                </a>
-              </p>
-            )
-          ))}
+        <div className="knoppen knoppen--desktop">{knoppen(false)}</div>
       </div>
 
       {spelers.length > 0 && (
-        <section className="spelers">
-          <h2>Spelers</h2>
-          <ul className="spelers__lijst">
+        <section className="acteurs" id="cast">
+          <h2 className="sectietitel">De acteurs</h2>
+          <ul className="acteurs__lijst">
             {spelers.map((s) => {
               const naam = [s.voornaam, s.achternaam].filter(Boolean).join(' ')
               return (
-                <li key={s._id} className="speler">
+                <li key={s._id} className="acteur">
                   {s.foto?.asset ? (
                     <Image
                       src={urlFor(s.foto).width(240).height(240).fit('crop').url()}
                       alt={naam}
                       width={120}
                       height={120}
-                      className="speler__foto"
+                      className="acteur__foto"
                     />
                   ) : (
-                    <div className="speler__foto speler__foto--leeg" aria-hidden>
+                    <div className="acteur__foto acteur__foto--leeg" aria-hidden>
                       {(s.voornaam?.[0] ?? '') + (s.achternaam?.[0] ?? '')}
                     </div>
                   )}
-                  <span>
+                  <span className="acteur__naam">
                     {naam}
-                    {s.redenNonActief === 'overleden' && ' ✝'}
+                    {s.redenNonActief === 'overleden' && ' †'}
                   </span>
                 </li>
               )
             })}
           </ul>
+          {(regisseur || schrijver) && (
+            <dl className="crew">
+              {regisseur && (
+                <div>
+                  <dt>Regie</dt>
+                  <dd>{regisseur}</dd>
+                </div>
+              )}
+              {schrijver && (
+                <div>
+                  <dt>Auteur</dt>
+                  <dd>{schrijver}</dd>
+                </div>
+              )}
+            </dl>
+          )}
         </section>
       )}
     </article>

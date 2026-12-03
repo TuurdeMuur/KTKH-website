@@ -7,9 +7,10 @@ Het CMS zit ingebouwd in de website op **`/studio`**: leden surfen naar `jouwsit
 
 **In het CMS (`/studio`)**
 
-- **Voorstellingen**: titel, eerste speeldag (een donderdag; vrijdag en zaterdag worden automatisch berekend), uitverkocht per dag (do/vr/za, manueel aan te vinken), regisseur, schrijver, introtekst, ticketlink en poster (A3).
+- **Voorstellingen**: titel, genre, eerste speeldag (een donderdag; vrijdag en zaterdag worden automatisch berekend), uitverkocht per dag (do/vr/za, manueel aan te vinken), regisseur, schrijver, introtekst, ticketlink en poster (A3).
 - **Spelers**: voornaam, achternaam, profielfoto, lid sinds (optioneel) en status. Zet je een speler op "Niet meer actief", dan moet je kiezen tussen *gestopt* of *overleden*.
 - **Spelers kiezen bij een voorstelling** gaat met aanvinkvakjes. Bij een komend stuk zie je enkel actieve spelers; bij een oud stuk (datum in het verleden) zie je iedereen. Met de schakelaar "Toon ook oud-spelers" kan je dat altijd wijzigen.
+- **Over ons** en **Contact & sociale media**: elk één formulier. De sociale-medialinks verschijnen automatisch in de header.
 - Het menu links is opgedeeld in *Komende voorstellingen*, *Archief*, *Actieve spelers*, *Oud-spelers* en *Alle spelers*. De Studio staat in het Nederlands.
 
 **Op de website**
@@ -17,7 +18,9 @@ Het CMS zit ingebouwd in de website op **`/studio`**: leden surfen naar `jouwsit
 - **Homepagina**: toont enkel de eerstvolgende voorstelling. Een stuk blijft daar staan tot en met de zaterdag van de laatste voorstelling.
 - **Ticketknop in de header**: gebruikt automatisch de ticketlink van die voorstelling. Is er geen komend stuk, of zijn alle drie de dagen uitverkocht, dan verdwijnt de knop.
 - **Archief** (`/archief`): alle gespeelde stukken als raster van posters, nieuwste eerst.
-- **Detailpagina** (`/voorstellingen/titel-van-het-stuk`): alle info, speeldata (met "Uitverkocht" per dag) en de spelers met foto.
+- **Detailpagina** (`/voorstellingen/titel-van-het-stuk`): alle info, speeldata (een uitverkochte dag wordt doorstreept) en de acteurs met foto.
+- **Over ons** (`/over-ons`) en **Contact** (`/contact`).
+- Op mobiel: kroon in het midden, ticketknop en een hamburgermenu dat een volledig rood menu opent.
 
 Er is geen "status"-veld voor voorstellingen: of iets op de homepagina of in het archief staat, wordt **volledig bepaald door de datum**. Oude stukken invoeren = gewoon een datum in het verleden kiezen.
 
@@ -130,4 +133,9 @@ src/
 2. Voeg het toe aan het menu in `src/sanity/structure.ts` en aan de lijst in `sanity.config.ts` (`templates`).
 3. Schrijf een query in `src/sanity/lib/queries.ts` en maak een pagina in `src/app/(site)/`.
 
-Stijl aanpassen (kleuren, lettertypes) doe je bovenaan in `src/app/globals.css`.
+Stijl aanpassen (kleuren, lettertypes) doe je bovenaan in `src/app/globals.css`. Het logo (kroon, lijntjes) staat als SVG in `src/components/Logo.tsx`; de lettertypes zijn Helvetica/Arial, Cookie ("Sinds 1907") en Arial Rounded (met Nunito als webvervanger).
+
+## Branches
+
+- `main`: wat online staat (koppel Vercel aan deze branch voor productie).
+- `develop`: werkversie. Nieuwe features gaan via een pull request naar `develop`, en van `develop` naar `main` wanneer alles klaar is. Vercel maakt voor elke branch automatisch een testversie (preview).

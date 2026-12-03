@@ -15,10 +15,10 @@ export default async function HomePage() {
   if (!komend) {
     return (
       <section className="leeg">
-        <h1>Binnenkort meer nieuws</h1>
+        <h1 className="paginatitel">Binnenkort meer nieuws</h1>
         <p>Er staat momenteel geen voorstelling gepland. Kijk intussen eens in ons archief.</p>
         <p>
-          <Link href="/archief" className="button">
+          <Link href="/archief" className="knop">
             Naar het archief
           </Link>
         </p>
@@ -28,7 +28,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <p className="label">Volgende voorstelling</p>
       <VoorstellingDetail voorstelling={komend} priority />
     </>
   )

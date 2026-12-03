@@ -33,6 +33,7 @@ export function isVolledigUitverkocht(v: Uitverkocht): boolean {
 }
 
 export type Voorstelling = VoorstellingKort & Uitverkocht & {
+  genre?: string
   regisseur?: string
   aanvangsuur?: string
   locatie?: string
@@ -40,4 +41,21 @@ export type Voorstelling = VoorstellingKort & Uitverkocht & {
   intro?: PortableTextBlock[]
   ticketLink?: string
   spelers?: (Speler | null)[]
+}
+
+export type Instellingen = {
+  contactIntro?: PortableTextBlock[]
+  email?: string
+  telefoon?: string
+  adres?: string
+  speelplaats?: string
+  facebook?: string
+  instagram?: string
+  x?: string
+}
+
+export type OverOns = {
+  titel?: string
+  afbeelding?: SanityImage
+  tekst?: PortableTextBlock[]
 }

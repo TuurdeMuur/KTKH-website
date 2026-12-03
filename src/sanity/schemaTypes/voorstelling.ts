@@ -101,6 +101,13 @@ export const voorstelling = defineType({
       initialValue: 'Cultuurcentrum Scharpoord, Knokke-Heist',
     }),
     defineField({
+      name: 'genre',
+      title: 'Genre',
+      type: 'string',
+      group: 'info',
+      description: 'Bijvoorbeeld Komedie, Spannende komedie, Drama of Klucht.',
+    }),
+    defineField({
       name: 'regisseur',
       title: 'Regisseur',
       type: 'string',

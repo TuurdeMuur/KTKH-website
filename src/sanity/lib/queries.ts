@@ -20,7 +20,7 @@ const uitverkocht = /* groq */ `uitverkochtDonderdag, uitverkochtVrijdag, uitver
 export const KOMENDE_VOORSTELLING_QUERY = defineQuery(`
   *[_type == "voorstelling" && defined(slug.current) && eersteSpeeldag >= $grens]
     | order(eersteSpeeldag asc)[0] {
-      ${voorstellingKort}, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, ${uitverkocht},
+      ${voorstellingKort}, genre, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, ${uitverkocht},
       spelers[]->{${spelerVelden}}
     }
 `)
@@ -40,11 +40,21 @@ export const ARCHIEF_QUERY = defineQuery(`
 /** Eén voorstelling op basis van het webadres. */
 export const VOORSTELLING_QUERY = defineQuery(`
   *[_type == "voorstelling" && slug.current == $slug][0] {
-    ${voorstellingKort}, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, ${uitverkocht},
+    ${voorstellingKort}, genre, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, ${uitverkocht},
     spelers[]->{${spelerVelden}}
   }
 `)
 
 export const VOORSTELLING_SLUGS_QUERY = defineQuery(`
   *[_type == "voorstelling" && defined(slug.current)].slug.current
+`)
+
+/** Contactgegevens en sociale media. */
+export const INSTELLINGEN_QUERY = defineQuery(`
+  *[_id == "instellingen"][0] { contactIntro, email, telefoon, adres, speelplaats, facebook, instagram, x }
+`)
+
+/** De pagina "Over ons". */
+export const OVER_ONS_QUERY = defineQuery(`
+  *[_id == "overOns"][0] { titel, afbeelding, tekst }
 `)

@@ -16,7 +16,7 @@ export default async function ArchiefPage() {
 
   return (
     <>
-      <h1>Archief</h1>
+      <h1 className="paginatitel">Archief</h1>
       {voorstellingen.length === 0 ? (
         <p>Er staan nog geen voorstellingen in het archief.</p>
       ) : (

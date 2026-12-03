@@ -1,5 +1,11 @@
+import {blokTekst} from './blokTekst'
+import {instellingen} from './instellingen'
+import {overOns} from './overOns'
 import {speler} from './speler'
 import {voorstelling} from './voorstelling'
 
 // Nieuwe soorten inhoud (bv. nieuws, sponsors) voeg je hier toe.
-export const schemaTypes = [voorstelling, speler]
+export const schemaTypes = [voorstelling, speler, overOns, instellingen, blokTekst]
+
+/** Documenten waarvan er maar één bestaat (geen "nieuw" of "verwijderen"). */
+export const singletonTypes = new Set(['overOns', 'instellingen'])

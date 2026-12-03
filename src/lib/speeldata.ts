@@ -81,3 +81,18 @@ export function formatDag(datum: string, dagnaam: string): string {
   const {dag, maand, jaar} = delen(datum)
   return `${dagnaam} ${dag} ${maand} ${jaar}`
 }
+
+/**
+ * Speeldata in het compacte formaat van de huisstijl: "10 | 11 | 12 december 2026".
+ * Geeft de drie dagen apart terug, zodat je elke dag apart kan markeren (bv. uitverkocht).
+ * Bij een maandovergang: "30 september | 1 | 2 oktober 2027".
+ */
+export function datumRegel(eersteSpeeldag: string): {dagen: string[]; staart: string} {
+  const d = speeldagen(eersteSpeeldag).map(delen)
+  const laatste = d[2]
+  const dagen = d.map((x, i) => {
+    if (i === 2 || (x.maand === laatste.maand && x.jaar === laatste.jaar)) return `${x.dag}`
+    return x.jaar === laatste.jaar ? `${x.dag} ${x.maand}` : `${x.dag} ${x.maand} ${x.jaar}`
+  })
+  return {dagen, staart: `${laatste.maand} ${laatste.jaar}`}
+}
