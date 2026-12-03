@@ -12,10 +12,14 @@ type Props = {
   breedte: number
   sizes: string
   priority?: boolean
+  /** true = de volledige affiche tonen in de eigen verhouding (niet bijsnijden) */
+  volledig?: boolean
 }
 
-export function Poster({poster, titel, breedte, sizes, priority}: Props) {
-  const hoogte = Math.round(breedte * A_VERHOUDING)
+export function Poster({poster, titel, breedte, sizes, priority, volledig}: Props) {
+  const verhouding =
+    volledig && poster?.afmetingen ? poster.afmetingen.height / poster.afmetingen.width : A_VERHOUDING
+  const hoogte = Math.round(breedte * verhouding)
   if (!poster?.asset) {
     return (
       <div className="poster poster--leeg" style={{aspectRatio: `1 / ${A_VERHOUDING}`}}>
@@ -26,12 +30,18 @@ export function Poster({poster, titel, breedte, sizes, priority}: Props) {
   return (
     <Image
       className="poster"
-      src={urlFor(poster).width(breedte).height(hoogte).fit('crop').url()}
+      src={
+        volledig
+          ? urlFor(poster).width(breedte).fit('max').url()
+          : urlFor(poster).width(breedte).height(hoogte).fit('crop').url()
+      }
       alt={poster.alt || `Affiche van ${titel}`}
       width={breedte}
       height={hoogte}
       sizes={sizes}
       priority={priority}
+      placeholder={poster.lqip ? 'blur' : 'empty'}
+      blurDataURL={poster.lqip}
     />
   )
 }

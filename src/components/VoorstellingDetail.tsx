@@ -43,7 +43,7 @@ export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voor
   return (
     <article className="voorstelling">
       <div className="voorstelling__poster">
-        <Poster poster={poster} titel={titel} breedte={800} sizes="(max-width: 800px) 90vw, 360px" priority={priority} />
+        <Poster poster={poster} titel={titel} breedte={800} sizes="(max-width: 800px) 90vw, 360px" priority={priority} volledig />
       </div>
 
       <div className="voorstelling__info">

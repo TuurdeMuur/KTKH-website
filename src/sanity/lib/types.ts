@@ -3,7 +3,14 @@ import type {SanityImageSource} from '@sanity/image-url'
 
 // Handgeschreven types. Later kan je ze automatisch genereren met `npm run typegen`.
 
-export type SanityImage = SanityImageSource & {alt?: string; asset?: {_ref: string}}
+export type SanityImage = SanityImageSource & {
+  alt?: string
+  asset?: {_ref: string}
+  /** Originele afmetingen (enkel waar de query ze ophaalt) */
+  afmetingen?: {width: number; height: number}
+  /** Kleine wazige voorvertoning (enkel waar de query ze ophaalt) */
+  lqip?: string
+}
 
 export type Speler = {
   _id: string

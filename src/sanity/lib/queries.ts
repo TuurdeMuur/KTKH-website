@@ -11,7 +11,8 @@ const spelerVelden = /* groq */ `
 `
 
 const voorstellingKort = /* groq */ `
-  _id, titel, "slug": slug.current, eersteSpeeldag, poster
+  _id, titel, "slug": slug.current, eersteSpeeldag,
+  poster { ..., "afmetingen": asset->metadata.dimensions { width, height }, "lqip": asset->metadata.lqip }
 `
 
 const uitverkocht = /* groq */ `uitverkochtDonderdag, uitverkochtVrijdag, uitverkochtZaterdag`

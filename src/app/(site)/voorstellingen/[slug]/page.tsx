@@ -7,6 +7,7 @@ import {client, sanityFetch} from '@/sanity/lib/client'
 import {VOORSTELLING_QUERY, VOORSTELLING_SLUGS_QUERY} from '@/sanity/lib/queries'
 import type {Voorstelling} from '@/sanity/lib/types'
 import {isVoorbij} from '@/lib/speeldata'
+import {voorstellingMetadata} from '@/lib/metadata'
 
 export const revalidate = 3600
 
@@ -25,7 +26,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {slug} = await params
   const v = await sanityFetch<Voorstelling | null>(VOORSTELLING_QUERY, {slug})
-  return {title: v?.titel ?? 'Voorstelling'}
+  return voorstellingMetadata(v)
 }
 
 export default async function VoorstellingPage({params}: Props) {

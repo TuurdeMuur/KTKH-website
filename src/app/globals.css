@@ -40,6 +40,10 @@ h1, h2 { font-family: var(--font-titel); line-height: 1.1; font-weight: 700; tex
 a { color: var(--kleur-rood); }
 img { max-width: 100%; }
 
+/* Duidelijke focusrand voor wie met het toetsenbord navigeert */
+:focus-visible { outline: 3px solid var(--kleur-blauw); outline-offset: 3px; border-radius: 2px; }
+.mobiel-menu :focus-visible { outline-color: #fff; }
+
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .container { width: 100%; max-width: var(--breedte); margin: 0 auto; padding: 0 1.25rem; }
 .main { flex: 1; padding-top: 2.5rem; padding-bottom: 4rem; }
@@ -67,7 +71,7 @@ img { max-width: 100%; }
 .primair-logo__sinds { font-family: var(--font-script); font-size: 0.95rem; line-height: 1; }
 
 /* ---------- Header ---------- */
-.header { background: #fff; position: sticky; top: 0; z-index: 20; }
+.header { background: #fff; position: sticky; top: 0; z-index: 20; border-bottom: 1px solid transparent; }
 .header__inner {
   display: grid; align-items: center; gap: 1rem; min-height: 72px;
   grid-template-columns: 1fr auto 1fr;
@@ -98,6 +102,8 @@ img { max-width: 100%; }
   .header__tickets { padding: 0.45rem 0.8rem; }
   .header__tickets-tekst { display: inline; }
   .header__menuknop { display: none; }
+  /* Op grote schermen scrolt de (hoge) header gewoon mee weg. */
+  .header { position: static; }
 }
 
 .nav__link {
@@ -164,11 +170,11 @@ img { max-width: 100%; }
 /* Acteurs */
 .sectietitel { font-size: 1.15rem; margin: 0 0 1.25rem; }
 .acteurs { margin-top: 2rem; scroll-margin-top: 90px; }
-.acteurs__lijst { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.75rem 1rem; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.acteurs__lijst { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem 0.75rem; grid-template-columns: repeat(3, 1fr); }
 @media (min-width: 760px) { .acteurs__lijst { grid-template-columns: repeat(5, 1fr); } }
 .acteur { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; }
 .acteur__foto { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; }
-.acteur__foto--leeg { display: flex; align-items: center; justify-content: center; background: var(--kleur-blauw); color: #fff; font-size: 1.4rem; font-weight: 700; }
+.acteur__foto--leeg { display: flex; align-items: center; justify-content: center; background: var(--kleur-blauw); color: var(--kleur-tekst); font-size: 1.4rem; font-weight: 700; }
 .acteur__naam { font-weight: 700; text-transform: uppercase; font-size: 0.72rem; }
 .crew { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 2.5rem 0 0; justify-content: center; text-align: center; }
 .crew dt { text-transform: uppercase; font-size: 0.72rem; color: var(--kleur-zacht); font-weight: 700; }

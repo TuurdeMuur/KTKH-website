@@ -5,6 +5,14 @@ import {sanityFetch} from '@/sanity/lib/client'
 import {KOMENDE_VOORSTELLING_QUERY} from '@/sanity/lib/queries'
 import type {Voorstelling} from '@/sanity/lib/types'
 import {grensKomend} from '@/lib/speeldata'
+import {voorstellingMetadata} from '@/lib/metadata'
+
+export async function generateMetadata() {
+  const komend = await sanityFetch<Voorstelling | null>(KOMENDE_VOORSTELLING_QUERY, {grens: grensKomend()})
+  if (!komend) return {}
+  const {title: _titel, ...rest} = voorstellingMetadata(komend)
+  return rest
+}
 
 // Elk uur opnieuw opbouwen, zodat een gespeeld stuk vanzelf verdwijnt.
 export const revalidate = 3600

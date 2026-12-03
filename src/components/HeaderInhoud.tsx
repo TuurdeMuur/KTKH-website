@@ -66,7 +66,7 @@ export function HeaderInhoud({ticketLink, sociaal}: Props) {
 
         <div className="header__acties">
           {ticketLink && (
-            <a href={ticketLink} className="knop header__tickets" target="_blank" rel="noopener noreferrer">
+            <a href={ticketLink} className="knop header__tickets" target="_blank" rel="noopener noreferrer" aria-label="Bestel tickets">
               <TicketIcoon />
               <span className="header__tickets-tekst">Bestel tickets</span>
             </a>
