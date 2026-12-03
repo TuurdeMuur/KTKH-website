@@ -17,6 +17,14 @@ export default async function HomePage() {
       <section className="leeg">
         <h1 className="paginatitel">Binnenkort meer nieuws</h1>
         <p>Er staat momenteel geen voorstelling gepland. Kijk intussen eens in ons archief.</p>
+        {process.env.NODE_ENV === 'development' && (
+          <div className="dev-hint">
+            <strong>Enkel zichtbaar tijdens het ontwikkelen:</strong> er werd geen komende voorstelling gevonden.
+            Controleer of de voorstelling op <em>Publiceren</em> werd gezet (een concept is niet zichtbaar), of
+            ze een webadres heeft (klik op &quot;Genereer&quot;), of de eerste donderdag nog niet voorbij is, en of
+            de dataset in Sanity op <em>Public</em> staat.
+          </div>
+        )}
         <p>
           <Link href="/archief" className="knop">
             Naar het archief

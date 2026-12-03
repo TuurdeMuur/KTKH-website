@@ -211,3 +211,5 @@ img { max-width: 100%; }
 .footer__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; margin: 1.25rem 0 0.75rem; }
 .footer__nav a { color: var(--kleur-tekst); text-decoration: none; text-transform: uppercase; font-weight: 700; font-size: 0.75rem; }
 .footer__klein { color: var(--kleur-zacht); font-size: 0.75rem; margin: 0; }
+
+.dev-hint { margin: 2rem auto 0; max-width: 560px; text-align: left; font-size: 0.85rem; background: #fff8db; border: 1px dashed #c9a100; padding: 1rem; border-radius: var(--radius); }
