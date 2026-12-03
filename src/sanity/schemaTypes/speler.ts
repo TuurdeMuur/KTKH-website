@@ -25,6 +25,8 @@ export const speler = defineType({
       type: 'image',
       description: 'Liefst een portretfoto. Klik na het uploaden op het potloodje om het gezicht te centreren.',
       options: {hotspot: true},
+      validation: (rule) =>
+        rule.required().warning('Zonder foto toont de website een silhouet. Voeg liefst een foto toe.'),
     }),
     defineField({
       name: 'lidSinds',

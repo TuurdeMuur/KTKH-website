@@ -146,7 +146,6 @@ img { max-width: 100%; }
 
 .datumregel { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; }
 .datumregel__icoon { font-size: 1.15rem; flex-shrink: 0; }
-.datumregel__dag--uitverkocht { text-decoration: line-through; text-decoration-color: var(--kleur-rood); text-decoration-thickness: 2px; color: var(--kleur-zacht); }
 .voorstelling__titel { font-size: clamp(1.6rem, 6vw, 2.4rem); margin: 0.35rem 0 0.6rem; }
 
 .kenmerken { list-style: none; padding: 0; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
@@ -154,7 +153,7 @@ img { max-width: 100%; }
 .kenmerken__icoon { color: var(--kleur-blauw); font-size: 1.35rem; }
 
 .melding { font-weight: 700; color: var(--kleur-knop); margin: 0.75rem 0 0; font-size: 0.9rem; }
-.praktisch { color: var(--kleur-zacht); font-size: 0.9rem; }
+.praktisch { color: var(--kleur-zacht); font-size: 0.85rem; margin: 0.3rem 0 0 1.75rem; }
 
 .knoppen--desktop { display: none; }
 @media (min-width: 760px) {
@@ -177,7 +176,7 @@ img { max-width: 100%; }
 @media (min-width: 760px) { .acteurs__lijst { grid-template-columns: repeat(5, 1fr); } }
 .acteur { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; }
 .acteur__foto { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; }
-.acteur__foto--leeg { display: flex; align-items: center; justify-content: center; background: var(--kleur-blauw); color: var(--kleur-tekst); font-size: 1.4rem; font-weight: 700; }
+.acteur__foto--leeg { display: block; overflow: hidden; background: var(--kleur-blauw); }
 .acteur__naam { font-weight: 700; text-transform: uppercase; font-size: 0.72rem; }
 .acteur__rol { font-size: 0.75rem; color: var(--kleur-zacht); margin-top: -0.5rem; font-style: italic; }
 .crew { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 2.5rem 0 0; justify-content: center; text-align: center; }
@@ -221,6 +220,10 @@ img { max-width: 100%; }
 .footer__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; margin: 1.25rem 0 0.75rem; }
 .footer__nav a { color: var(--kleur-tekst); text-decoration: none; text-transform: uppercase; font-weight: 700; font-size: 0.75rem; }
 .footer__klein { color: var(--kleur-zacht); font-size: 0.75rem; margin: 0; }
+.footer__tickets { margin-top: 1.25rem; }
+.footer__contact { margin: 0 0 0.75rem; font-size: 0.85rem; }
+.footer__contact a { color: var(--kleur-tekst); }
+.footer__sociaal { justify-content: center; margin-bottom: 0.75rem; }
 
 .dev-hint { margin: 0 auto 2rem; max-width: 560px; text-align: left; font-size: 0.85rem; background: #fff8db; border: 1px dashed #c9a100; padding: 1rem; border-radius: var(--radius); }
 
@@ -300,3 +303,24 @@ img { max-width: 100%; }
 .vorige__andere .archief__titel { font-size: 0.75rem; }
 @media (min-width: 760px) { .vorige__andere { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; } }
 .vorige__cta { margin-top: 1.75rem; text-align: center; }
+
+/* Speeldagen als labels */
+.speeldagen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 1rem 0 0.25rem; }
+.speeldagen__lijst { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.speeldag {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.65rem; border: 2px solid var(--kleur-tekst);
+  border-radius: var(--radius); font-weight: 700; text-transform: uppercase; font-size: 0.75rem;
+}
+.speeldag--uitverkocht { border-color: var(--kleur-rand); color: var(--kleur-zacht); background: var(--kleur-vlak); }
+.speeldag__status { background: var(--kleur-knop); color: #fff; font-size: 0.65rem; padding: 0.1rem 0.35rem; border-radius: 2px; }
+.agenda-link { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; color: var(--kleur-tekst); }
+.agenda-link:hover { color: var(--kleur-knop); }
+
+/* Poster: kleiner op mobiel, groter op desktop */
+@media (max-width: 759px) { .voorstelling__poster { max-width: 70%; } }
+@media (min-width: 760px) { .voorstelling { grid-template-columns: 300px 1fr; } }
+@media (max-width: 420px) {
+  .speeldagen__lijst { gap: 0.3rem; }
+  .speeldag { padding: 0.25rem 0.4rem; font-size: 0.68rem; gap: 0.3rem; }
+  .speeldag__status { font-size: 0.6rem; padding: 0.1rem 0.25rem; }
+}

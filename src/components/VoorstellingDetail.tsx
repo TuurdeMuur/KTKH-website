@@ -9,6 +9,25 @@ import {urlFor} from '@/sanity/lib/image'
 import {isVolledigUitverkocht, type Speler, type Voorstelling} from '@/sanity/lib/types'
 import {DAGNAMEN, datumRegel, formatDag, isVoorbij, speeldagen} from '@/lib/speeldata'
 
+const KORTE_DAGEN = ['Do', 'Vr', 'Za']
+const KORTE_MAANDEN = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
+
+/** Bv. "Do 10 dec" */
+function korteDag(datum: string, i: number) {
+  const [, m, d] = datum.split('-').map(Number)
+  return `${KORTE_DAGEN[i]} ${d} ${KORTE_MAANDEN[m - 1]}`
+}
+
+/** Neutraal silhouet (in huisstijlkleuren) voor spelers zonder foto. */
+function Silhouet() {
+  return (
+    <svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden>
+      <circle cx="40" cy="31" r="14" fill="#fff" opacity="0.9" />
+      <path d="M14 76c2-15 13-24 26-24s24 9 26 24" fill="#fff" opacity="0.9" />
+    </svg>
+  )
+}
+
 /** Alle info van een voorstelling. Gebruikt op de homepagina én op de detailpagina. */
 export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voorstelling; priority?: boolean}) {
   const {titel, eersteSpeeldag, genre, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, poster} =
@@ -23,9 +42,12 @@ export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voor
   const allesUitverkocht = !voorbij && isVolledigUitverkocht(voorstelling)
   const toonTickets = !voorbij && !allesUitverkocht && Boolean(ticketLink)
   const {dagen, staart} = datumRegel(eersteSpeeldag)
-  const uitverkochteDagen = speeldagen(eersteSpeeldag)
-    .map((datum, i) => (dagUitverkocht[i] ? formatDag(datum, DAGNAMEN[i]) : null))
-    .filter(Boolean)
+  const dagLabels = speeldagen(eersteSpeeldag).map((datum, i) => ({
+    datum,
+    kort: korteDag(datum, i),
+    lang: formatDag(datum, DAGNAMEN[i]),
+    uitverkocht: dagUitverkocht[i],
+  }))
 
   const knoppen = (metCast: boolean) => (
     <>
@@ -55,17 +77,20 @@ export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voor
             {dagen.map((dag, i) => (
               <span key={i}>
                 {i > 0 && <span className="datumregel__streep"> | </span>}
-                <span
-                  className={dagUitverkocht[i] ? 'datumregel__dag datumregel__dag--uitverkocht' : 'datumregel__dag'}
-                  title={dagUitverkocht[i] ? 'Uitverkocht' : undefined}
-                >
-                  {dag}
-                </span>
+                <span className="datumregel__dag">{dag}</span>
               </span>
             ))}{' '}
             {staart}
           </span>
         </p>
+
+        {!voorbij && (aanvangsuur || locatie) && (
+          <p className="praktisch">
+            {aanvangsuur && <>Telkens om {aanvangsuur.replace('.', ':')}</>}
+            {aanvangsuur && locatie && ' · '}
+            {locatie}
+          </p>
+        )}
 
         <h1 className="voorstelling__titel">{titel}</h1>
 
@@ -93,27 +118,31 @@ export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voor
           )}
         </ul>
 
-        {allesUitverkocht ? (
-          <p className="melding">Alle voorstellingen zijn uitverkocht.</p>
-        ) : (
-          uitverkochteDagen.length > 0 && (
-            <p className="melding">Uitverkocht: {uitverkochteDagen.join(' en ')}.</p>
-          )
+        {!voorbij && (
+          <div className="speeldagen">
+            <ul className="speeldagen__lijst" aria-label="Speeldagen">
+              {dagLabels.map((d) => (
+                <li key={d.datum} className={d.uitverkocht ? 'speeldag speeldag--uitverkocht' : 'speeldag'}>
+                  <span aria-hidden>{d.kort}</span>
+                  <span className="sr-only">{d.lang}</span>
+                  {d.uitverkocht && <span className="speeldag__status">Uitverkocht</span>}
+                </li>
+              ))}
+            </ul>
+            {voorstelling.slug && (
+              <a href={`/api/agenda/${voorstelling.slug}`} className="agenda-link" download>
+                <KalenderIcoon /> Zet in je agenda
+              </a>
+            )}
+          </div>
         )}
+        {allesUitverkocht && <p className="melding">Alle voorstellingen zijn uitverkocht.</p>}
 
         <div className="knoppen knoppen--mobiel" id="knoppen-mobiel">
           {knoppen(true)}
         </div>
 
         <Tekst value={intro} />
-
-        {!voorbij && (aanvangsuur || locatie) && (
-          <p className="praktisch">
-            {aanvangsuur && <>Telkens om {aanvangsuur}</>}
-            {aanvangsuur && locatie && ' · '}
-            {locatie}
-          </p>
-        )}
 
         <div className="knoppen knoppen--desktop">{knoppen(false)}</div>
       </div>
@@ -136,7 +165,7 @@ export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voor
                     />
                   ) : (
                     <div className="acteur__foto acteur__foto--leeg" aria-hidden>
-                      {(s.voornaam?.[0] ?? '') + (s.achternaam?.[0] ?? '')}
+                      <Silhouet />
                     </div>
                   )}
                   <span className="acteur__naam">
