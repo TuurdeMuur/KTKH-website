@@ -18,6 +18,8 @@ import {
 } from 'sanity'
 import {Avatar, Box, Card, Checkbox, Flex, Grid, Spinner, Stack, Switch, Text, TextInput} from '@sanity/ui'
 import {SearchIcon} from '@sanity/icons/Search'
+import {AddIcon} from '@sanity/icons/Add'
+import {IntentLink} from 'sanity/router'
 import {createImageUrlBuilder} from '@sanity/image-url'
 
 import {apiVersion} from '../env'
@@ -30,12 +32,37 @@ type SpelerOptie = {
   status?: 'actief' | 'nonactief'
   redenNonActief?: 'gestopt' | 'overleden'
   foto?: {asset?: {_ref: string}}
+  /** true als de speler enkel als concept bestaat (nog niet gepubliceerd) */
+  concept?: boolean
 }
 
 type SpelerReferentie = Reference & {_key: string}
 
-const SPELERS_QUERY = `*[_type == "speler" && !(_id in path("drafts.**"))]
+// Ook concepten ophalen, zodat we kunnen tonen dat een speler eerst gepubliceerd moet worden.
+const SPELERS_QUERY = `*[_type == "speler"]
   | order(achternaam asc, voornaam asc) {_id, voornaam, achternaam, status, redenNonActief, foto}`
+
+/** Voegt gepubliceerde versies en concepten samen tot één lijst (concept wint voor naam/foto). */
+function samenvoegen(docs: SpelerOptie[]): SpelerOptie[] {
+  const perId = new Map<string, SpelerOptie>()
+  for (const doc of docs) {
+    const isConcept = doc._id.startsWith('drafts.')
+    const id = isConcept ? doc._id.slice('drafts.'.length) : doc._id
+    const bestaand = perId.get(id)
+    if (isConcept) {
+      perId.set(id, {...doc, _id: id, concept: bestaand ? false : true})
+    } else if (bestaand) {
+      perId.set(id, {...bestaand, concept: false})
+    } else {
+      perId.set(id, {...doc, concept: false})
+    }
+  }
+  return [...perId.values()].sort(
+    (a, b) =>
+      (a.achternaam ?? '').localeCompare(b.achternaam ?? '', 'nl') ||
+      (a.voornaam ?? '').localeCompare(b.voornaam ?? '', 'nl'),
+  )
+}
 
 function nieuweKey() {
   return Math.random().toString(36).slice(2, 12)
@@ -58,7 +85,7 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
   useEffect(() => setToonOudSpelers(isOudStuk), [isOudStuk])
 
   const laadSpelers = useCallback(() => {
-    client.fetch<SpelerOptie[]>(SPELERS_QUERY).then(setSpelers).catch(() => setSpelers([]))
+    client.fetch<SpelerOptie[]>(SPELERS_QUERY).then((docs) => setSpelers(samenvoegen(docs))).catch(() => setSpelers([]))
   }, [client])
 
   useEffect(() => {
@@ -128,17 +155,31 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
           : `${geselecteerd.size} speler${geselecteerd.size === 1 ? '' : 's'} aangevinkt.`}
       </Text>
 
-      {zichtbaar.length === 0 ? (
+      {spelers.length === 0 ? (
+        <Card padding={4} radius={2} tone="caution" border>
+          <Stack gap={3}>
+            <Text size={1} weight="semibold">
+              Er zijn nog geen spelers.
+            </Text>
+            <Text size={1}>
+              Maak eerst spelers aan en klik telkens op &quot;Publiceren&quot;. Daarna verschijnen ze hier om aan
+              te vinken.
+            </Text>
+          </Stack>
+        </Card>
+      ) : zichtbaar.length === 0 ? (
         <Card padding={4} radius={2} tone="caution" border>
           <Text size={1}>
-            Geen spelers gevonden. Staat iemand er niet bij? Voeg de speler toe bij &quot;Spelers&quot; en
-            klik daar op &quot;Publiceren&quot;.
+            Geen spelers gevonden.{' '}
+            {!toonOudSpelers && 'Zet "Toon ook oud-spelers" aan als je iemand zoekt die niet meer actief is.'}
           </Text>
         </Card>
       ) : (
         <Grid gridTemplateColumns={[1, 2, 3]} gap={2}>
           {zichtbaar.map((s) => {
             const aan = geselecteerd.has(s._id)
+            // Een speler die nog nooit gepubliceerd werd, kan je nog niet koppelen.
+            const uit = Boolean(readOnly) || (s.concept && !aan)
             const naam = [s.voornaam, s.achternaam].filter(Boolean).join(' ') || 'Naamloos'
             const foto = s.foto?.asset
               ? imageBuilder.image(s.foto).width(80).height(80).fit('crop').url()
@@ -151,15 +192,20 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
                 radius={2}
                 border
                 tone={aan ? 'positive' : 'default'}
-                style={{cursor: readOnly ? 'default' : 'pointer'}}
+                style={{cursor: uit ? 'default' : 'pointer', opacity: s.concept && !aan ? 0.6 : 1}}
               >
                 <Flex align="center" gap={3}>
-                  <Checkbox checked={aan} readOnly={readOnly} onChange={() => !readOnly && toggle(s._id)} />
+                  <Checkbox checked={aan} disabled={uit} onChange={() => !uit && toggle(s._id)} />
                   <Avatar src={foto} initials={initialen(s)} size={1} />
                   <Stack gap={2} flex={1}>
                     <Text size={1} weight={aan ? 'semibold' : 'regular'} textOverflow="ellipsis">
                       {naam}
                     </Text>
+                    {s.concept && (
+                      <Text size={0} muted>
+                        Nog niet gepubliceerd
+                      </Text>
+                    )}
                     {s.status === 'nonactief' && (
                       <Text size={0} muted>
                         {s.redenNonActief === 'overleden' ? 'Overleden' : 'Gestopt'}
@@ -172,6 +218,19 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
           })}
         </Grid>
       )}
+
+      <Box>
+        <IntentLink intent="create" params={{type: 'speler'}} style={{textDecoration: 'none'}} target="_blank">
+          <Flex align="center" gap={2}>
+            <Text size={1}>
+              <AddIcon />
+            </Text>
+            <Text size={1} weight="medium">
+              Nieuwe speler aanmaken (opent in een nieuw tabblad)
+            </Text>
+          </Flex>
+        </IntentLink>
+      </Box>
     </Stack>
   )
 }

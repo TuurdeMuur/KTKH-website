@@ -9,10 +9,6 @@ export const voorstelling = defineType({
   title: 'Voorstelling',
   type: 'document',
   icon: CalendarIcon,
-  groups: [
-    {name: 'info', title: 'Info', default: true},
-    {name: 'spelers', title: 'Spelers'},
-  ],
   fieldsets: [
     {
       name: 'uitverkocht',
@@ -26,14 +22,12 @@ export const voorstelling = defineType({
       name: 'titel',
       title: 'Titel',
       type: 'string',
-      group: 'info',
       validation: (rule) => rule.required().error('Vul de titel van het stuk in.'),
     }),
     defineField({
       name: 'slug',
       title: 'Webadres',
       type: 'slug',
-      group: 'info',
       description: 'Wordt het adres van de pagina, bv. /voorstellingen/de-vrek. Klik op "Genereer".',
       options: {source: 'titel', maxLength: 96},
       validation: (rule) => rule.required().error('Klik op "Genereer" om een webadres te maken.'),
@@ -42,7 +36,6 @@ export const voorstelling = defineType({
       name: 'eersteSpeeldag',
       title: 'Eerste speeldag (donderdag)',
       type: 'date',
-      group: 'info',
       description:
         'Kies de donderdag van de eerste voorstelling. Vrijdag en zaterdag worden automatisch toegevoegd. ' +
         'Ligt deze datum in het verleden, dan komt het stuk automatisch in het archief.',
@@ -60,7 +53,6 @@ export const voorstelling = defineType({
       name: 'uitverkochtDonderdag',
       title: 'Donderdag',
       type: 'boolean',
-      group: 'info',
       fieldset: 'uitverkocht',
       initialValue: false,
       options: {layout: 'checkbox'},
@@ -69,7 +61,6 @@ export const voorstelling = defineType({
       name: 'uitverkochtVrijdag',
       title: 'Vrijdag',
       type: 'boolean',
-      group: 'info',
       fieldset: 'uitverkocht',
       initialValue: false,
       options: {layout: 'checkbox'},
@@ -78,7 +69,6 @@ export const voorstelling = defineType({
       name: 'uitverkochtZaterdag',
       title: 'Zaterdag',
       type: 'boolean',
-      group: 'info',
       fieldset: 'uitverkocht',
       initialValue: false,
       options: {layout: 'checkbox'},
@@ -87,7 +77,6 @@ export const voorstelling = defineType({
       name: 'aanvangsuur',
       title: 'Aanvangsuur',
       type: 'string',
-      group: 'info',
       description: 'Bijvoorbeeld 20:00. Geldt voor alle drie de dagen.',
       initialValue: '20:00',
       validation: (rule) =>
@@ -97,33 +86,28 @@ export const voorstelling = defineType({
       name: 'locatie',
       title: 'Locatie',
       type: 'string',
-      group: 'info',
       initialValue: 'Cultuurcentrum Scharpoord, Knokke-Heist',
     }),
     defineField({
       name: 'genre',
       title: 'Genre',
       type: 'string',
-      group: 'info',
       description: 'Bijvoorbeeld Komedie, Spannende komedie, Drama of Klucht.',
     }),
     defineField({
       name: 'regisseur',
       title: 'Regisseur',
       type: 'string',
-      group: 'info',
     }),
     defineField({
       name: 'schrijver',
       title: 'Schrijver van het stuk',
       type: 'string',
-      group: 'info',
     }),
     defineField({
       name: 'intro',
       title: 'Introtekst',
       type: 'array',
-      group: 'info',
       description: 'Korte tekst over het stuk. Je kan woorden vet of schuin zetten en links toevoegen.',
       of: [
         defineArrayMember({
@@ -158,7 +142,6 @@ export const voorstelling = defineType({
       name: 'ticketLink',
       title: 'Link naar tickets',
       type: 'url',
-      group: 'info',
       description:
         'De link naar de externe ticketsite. Deze verschijnt ook als knop "Tickets" bovenaan de website ' +
         'zolang dit de eerstvolgende voorstelling is. Niet nodig voor oude stukken.',
@@ -168,7 +151,6 @@ export const voorstelling = defineType({
       name: 'poster',
       title: 'Poster (A3)',
       type: 'image',
-      group: 'info',
       description: 'Upload de affiche (staand, A3-verhouding). Een JPG of PNG van minstens 1200 pixels breed is ideaal.',
       options: {hotspot: true},
       fields: [
@@ -184,7 +166,6 @@ export const voorstelling = defineType({
       name: 'spelers',
       title: 'Spelers',
       type: 'array',
-      group: 'spelers',
       description: 'Vink de spelers aan die meespelen.',
       of: [defineArrayMember({type: 'reference', to: [{type: 'speler'}]})],
       components: {input: SpelersChecklistInput},
