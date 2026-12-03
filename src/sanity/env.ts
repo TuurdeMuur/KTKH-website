@@ -1,16 +1,7 @@
 export const apiVersion = '2025-10-01'
 
-export const dataset = assertValue(
-  process.env.NEXT_PUBLIC_SANITY_DATASET,
-  'Ontbrekende omgevingsvariabele: NEXT_PUBLIC_SANITY_DATASET',
-)
-
-export const projectId = assertValue(
-  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-  'Ontbrekende omgevingsvariabele: NEXT_PUBLIC_SANITY_PROJECT_ID',
-)
-
-function assertValue<T>(v: T | undefined, errorMessage: string): T {
-  if (v === undefined || v === '') throw new Error(errorMessage)
-  return v
-}
+// Het project-ID is niet geheim (het staat ook in elke pagina van de site),
+// dus het mag als standaardwaarde in de code staan. Via omgevingsvariabelen kan je het overschrijven,
+// bv. om lokaal met een test-dataset te werken.
+export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'x8mag45o'
+export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'

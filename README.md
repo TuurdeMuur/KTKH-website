@@ -30,11 +30,9 @@ Er is geen "status"-veld voor voorstellingen: of iets op de homepagina of in het
 
 Je hebt nodig: [Node.js](https://nodejs.org) 20.9 of nieuwer, een gratis [Sanity-account](https://www.sanity.io) en een gratis [Vercel-account](https://vercel.com).
 
-### 1. Sanity-project aanmaken
+### 1. Sanity-project
 
-1. Ga naar <https://www.sanity.io/manage> en klik op **Create new project**. Geef het de naam "KTKH".
-2. Kies als dataset **production**.
-3. Noteer het **Project ID** (staat bovenaan in het project).
+Het Sanity-project bestaat al: **project ID `x8mag45o`**, dataset **production**. Deze waarden staan als standaard in `src/sanity/env.ts`, dus je hoeft ze nergens in te vullen. Kijk wel even na op <https://www.sanity.io/manage> (tab **Datasets**) dat de dataset echt `production` heet en op **Public** staat. De website leest enkel gepubliceerde inhoud zonder wachtwoord; drafts blijven altijd privé.
 
 ### 2. Project lokaal klaarzetten
 
@@ -45,12 +43,10 @@ npm install
 cp .env.example .env.local
 ```
 
-Open `.env.local` en vul in:
+Open `.env.local` en vul enkel het geheim in (een lange willekeurige tekst die je zelf kiest, bv. gemaakt met `openssl rand -hex 32`):
 
 ```
-NEXT_PUBLIC_SANITY_PROJECT_ID=<jouw project ID>
-NEXT_PUBLIC_SANITY_DATASET=production
-SANITY_REVALIDATE_SECRET=<een lange willekeurige tekst die je zelf kiest>
+SANITY_REVALIDATE_SECRET=<geheim>
 ```
 
 ### 3. Lokaal toegang geven (CORS)
@@ -74,7 +70,7 @@ Maak eerst een paar spelers aan (en klik op **Publiceren**), daarna een voorstel
 ### 5. Online zetten met Vercel
 
 1. Ga naar <https://vercel.com/new> en importeer de GitHub-repo `KTKH-website`.
-2. Voeg bij **Environment Variables** dezelfde drie variabelen toe als in `.env.local`.
+2. Voeg bij **Environment Variables** `SANITY_REVALIDATE_SECRET` toe (dezelfde waarde als in `.env.local`). Project-ID en dataset hoeven niet.
 3. Klik op **Deploy**. Je krijgt een adres zoals `ktkh-website.vercel.app` (later kan je je eigen domeinnaam koppelen bij *Settings → Domains*).
 4. Voeg dat adres (en later je eigen domein) ook toe als **CORS origin** in Sanity, zoals in stap 3, met **Allow credentials** aangevinkt.
 
