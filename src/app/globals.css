@@ -1,0 +1,98 @@
+/*
+ * Neutrale basisstijl, klaar voor de nieuwe huisstijl.
+ * Kleuren, lettertypes en afrondingen pas je aan via de variabelen hieronder;
+ * de rest van de site gebruikt enkel deze variabelen.
+ */
+:root {
+  --kleur-tekst: #1d1b1a;
+  --kleur-zacht: #6b6560;
+  --kleur-achtergrond: #faf8f5;
+  --kleur-vlak: #ffffff;
+  --kleur-accent: #9b1c2c; /* theaterrood */
+  --kleur-accent-donker: #7a1422;
+  --kleur-rand: #e7e2dc;
+  --radius: 6px;
+  --breedte: 1100px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-titel: Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--kleur-tekst);
+  background: var(--kleur-achtergrond);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2 { font-family: var(--font-titel); line-height: 1.2; font-weight: 600; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.5rem; }
+h2 { font-size: 1.5rem; }
+a { color: var(--kleur-accent); }
+
+.container { width: 100%; max-width: var(--breedte); margin: 0 auto; padding: 0 1rem; }
+.main { flex: 1; padding-top: 2rem; padding-bottom: 4rem; }
+
+/* Header */
+.header { background: var(--kleur-vlak); border-bottom: 1px solid var(--kleur-rand); position: sticky; top: 0; z-index: 10; }
+.header__inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 1rem; }
+.logo { font-family: var(--font-titel); font-size: 1.6rem; font-weight: 700; color: var(--kleur-tekst); text-decoration: none; letter-spacing: 0.05em; }
+.nav { display: flex; align-items: center; gap: 1.25rem; }
+.nav a:not(.button) { color: var(--kleur-tekst); text-decoration: none; }
+.nav a:not(.button):hover { color: var(--kleur-accent); }
+
+/* Knoppen */
+.button {
+  display: inline-block; background: var(--kleur-accent); color: #fff; text-decoration: none;
+  padding: 0.5rem 1.1rem; border-radius: var(--radius); font-weight: 600;
+}
+.button:hover { background: var(--kleur-accent-donker); }
+.button--groot { font-size: 1.1rem; padding: 0.75rem 1.5rem; }
+
+.label { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; color: var(--kleur-zacht); margin: 0 0 1rem; }
+.label a { color: inherit; text-decoration: none; }
+
+/* Posters */
+.poster { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 4px 20px rgb(0 0 0 / 0.12); background: var(--kleur-rand); }
+.poster--leeg { display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; font-family: var(--font-titel); font-size: 1.25rem; color: var(--kleur-zacht); }
+
+/* Voorstelling (home + detail) */
+.voorstelling { display: grid; gap: 2rem 3rem; grid-template-columns: 1fr; }
+@media (min-width: 800px) {
+  .voorstelling { grid-template-columns: 380px 1fr; }
+  .voorstelling .spelers { grid-column: 1 / -1; }
+}
+.speeldagen { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.35rem; }
+.speeldag { display: flex; align-items: center; gap: 0.75rem; font-size: 1.1rem; font-weight: 600; color: var(--kleur-accent); }
+.speeldag--uitverkocht .speeldag__datum { color: var(--kleur-zacht); text-decoration: line-through; }
+.badge { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; background: var(--kleur-tekst); color: #fff; padding: 0.15rem 0.5rem; border-radius: 999px; }
+.praktisch { color: var(--kleur-zacht); margin: -1rem 0 1.5rem; }
+.uitverkocht-melding { font-weight: 600; color: var(--kleur-zacht); }
+.credits { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; margin: 0 0 1.5rem; }
+.credits dt { color: var(--kleur-zacht); }
+.credits dd { margin: 0; }
+.intro { font-size: 1.05rem; margin-bottom: 1.5rem; }
+
+/* Spelers */
+.spelers__lijst { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.speler { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; }
+.speler__foto { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+.speler__foto--leeg { display: flex; align-items: center; justify-content: center; background: var(--kleur-rand); color: var(--kleur-zacht); font-size: 1.5rem; font-weight: 600; }
+
+/* Archief */
+.archief { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(200px, 40vw), 1fr)); }
+.archief__item { display: flex; flex-direction: column; gap: 0.25rem; text-decoration: none; color: var(--kleur-tekst); }
+.archief__item .poster { transition: transform 0.15s ease, box-shadow 0.15s ease; margin-bottom: 0.5rem; }
+.archief__item:hover .poster { transform: translateY(-4px); box-shadow: 0 10px 28px rgb(0 0 0 / 0.18); }
+.archief__titel { font-family: var(--font-titel); font-weight: 600; font-size: 1.1rem; }
+.archief__jaar { color: var(--kleur-zacht); font-size: 0.9rem; }
+
+.leeg { text-align: center; padding: 4rem 0; }
+
+/* Footer */
+.footer { border-top: 1px solid var(--kleur-rand); padding: 1.5rem 0; color: var(--kleur-zacht); font-size: 0.9rem; }

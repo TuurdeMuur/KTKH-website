@@ -1,0 +1,50 @@
+import {defineQuery} from 'next-sanity'
+
+/*
+ * Alle logica "komend of archief" gebeurt hier op basis van de datum.
+ * $grens = vandaag min 2 dagen, zodat een stuk op de homepagina blijft
+ * tot en met de zaterdag van de laatste voorstelling.
+ */
+
+const spelerVelden = /* groq */ `
+  _id, voornaam, achternaam, foto, status, redenNonActief
+`
+
+const voorstellingKort = /* groq */ `
+  _id, titel, "slug": slug.current, eersteSpeeldag, poster
+`
+
+const uitverkocht = /* groq */ `uitverkochtDonderdag, uitverkochtVrijdag, uitverkochtZaterdag`
+
+/** De eerstvolgende voorstelling (voor homepagina en ticketknop). */
+export const KOMENDE_VOORSTELLING_QUERY = defineQuery(`
+  *[_type == "voorstelling" && defined(slug.current) && eersteSpeeldag >= $grens]
+    | order(eersteSpeeldag asc)[0] {
+      ${voorstellingKort}, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, ${uitverkocht},
+      spelers[]->{${spelerVelden}}
+    }
+`)
+
+/** Enkel de ticketlink voor de knop in de header. */
+export const TICKETLINK_QUERY = defineQuery(`
+  *[_type == "voorstelling" && defined(slug.current) && eersteSpeeldag >= $grens]
+    | order(eersteSpeeldag asc)[0] { ticketLink, titel, ${uitverkocht} }
+`)
+
+/** Alle gespeelde voorstellingen, nieuwste eerst. */
+export const ARCHIEF_QUERY = defineQuery(`
+  *[_type == "voorstelling" && defined(slug.current) && eersteSpeeldag < $grens]
+    | order(eersteSpeeldag desc) { ${voorstellingKort} }
+`)
+
+/** Eén voorstelling op basis van het webadres. */
+export const VOORSTELLING_QUERY = defineQuery(`
+  *[_type == "voorstelling" && slug.current == $slug][0] {
+    ${voorstellingKort}, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, ${uitverkocht},
+    spelers[]->{${spelerVelden}}
+  }
+`)
+
+export const VOORSTELLING_SLUGS_QUERY = defineQuery(`
+  *[_type == "voorstelling" && defined(slug.current)].slug.current
+`)
