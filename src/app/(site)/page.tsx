@@ -50,7 +50,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <VoorstellingDetail voorstelling={komend} priority />
+      <VoorstellingDetail voorstelling={komend} priority inklappen />
       <VorigeStukken stukken={recent} />
     </>
   )

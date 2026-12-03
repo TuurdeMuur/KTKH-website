@@ -27,7 +27,16 @@ function Silhouet() {
  * Opbouw: poster + titel, ticketblok (enkel voor komende stukken), intro met "Lees meer",
  * band "De acteurs" en eventueel het fotoalbum.
  */
-export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voorstelling; priority?: boolean}) {
+export function VoorstellingDetail({
+  voorstelling,
+  priority,
+  inklappen = false,
+}: {
+  voorstelling: Voorstelling
+  priority?: boolean
+  /** Intro ingeklapt tonen met "Lees meer" (alleen op de homepagina). */
+  inklappen?: boolean
+}) {
   const {titel, eersteSpeeldag, genre, regisseur, schrijver, aanvangsuur, locatie, intro, ticketLink, poster} =
     voorstelling
   const spelers = (voorstelling.spelers ?? []).filter((s): s is Speler => Boolean(s?._id))
@@ -142,9 +151,13 @@ export function VoorstellingDetail({voorstelling, priority}: {voorstelling: Voor
           )}
 
           {intro && intro.length > 0 && (
-            <LeesMeer>
+            inklappen ? (
+              <LeesMeer>
+                <Tekst value={intro} />
+              </LeesMeer>
+            ) : (
               <Tekst value={intro} />
-            </LeesMeer>
+            )
           )}
         </div>
 
