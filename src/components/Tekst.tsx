@@ -4,7 +4,13 @@ import {PortableText, type PortableTextBlock, type PortableTextComponents} from 
 import {urlFor} from '@/sanity/lib/image'
 import type {SanityImage} from '@/sanity/lib/types'
 
-const componenten: PortableTextComponents = {
+function maakComponenten(kopNiveau: 2 | 3 | 4): PortableTextComponents {
+  const Kop = `h${kopNiveau}` as const
+  return {
+  block: {
+    // Een "Tussentitel" uit het CMS krijgt het kopniveau dat past bij de plaats op de pagina.
+    h2: ({children}) => <Kop>{children}</Kop>,
+  },
   types: {
     image: ({value}: {value: SanityImage & {onderschrift?: string}}) =>
       value?.asset ? (
@@ -32,14 +38,18 @@ const componenten: PortableTextComponents = {
       )
     },
   },
+  }
 }
 
-/** Toont tekst uit het CMS (Portable Text). */
-export function Tekst({value}: {value?: PortableTextBlock[]}) {
+/**
+ * Toont tekst uit het CMS (Portable Text).
+ * kopNiveau = het niveau van tussentitels, één dieper dan de kop van de sectie waarin de tekst staat.
+ */
+export function Tekst({value, kopNiveau = 3}: {value?: PortableTextBlock[]; kopNiveau?: 2 | 3 | 4}) {
   if (!value?.length) return null
   return (
     <div className="tekst">
-      <PortableText value={value} components={componenten} />
+      <PortableText value={value} components={maakComponenten(kopNiveau)} />
     </div>
   )
 }

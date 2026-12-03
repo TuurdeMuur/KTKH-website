@@ -52,14 +52,14 @@ export function VoorstellingDetail({
 
   return (
     <>
-      <article className="voorstelling">
+      <section className="voorstelling" aria-labelledby="voorstelling-titel">
         <div className="voorstelling__poster">
           <Poster poster={poster} titel={titel} breedte={800} sizes="(max-width: 760px) 70vw, 340px" priority={priority} volledig />
         </div>
 
         <div className="voorstelling__info">
           <p className="voorstelling__label">{voorbij ? 'Uit ons archief' : 'Volgende voorstelling'}</p>
-          <h1 className="voorstelling__titel">{titel}</h1>
+          <h2 id="voorstelling-titel" className="voorstelling__titel">{titel}</h2>
 
           <ul className="kenmerken">
             {genre && (
@@ -90,7 +90,8 @@ export function VoorstellingDetail({
               <KalenderIcoon /> Gespeeld op {formatSpeeldata(eersteSpeeldag)}
             </p>
           ) : (
-            <div className="ticketblok">
+            <section className="ticketblok" aria-labelledby="tickets-titel">
+              <h3 id="tickets-titel" className="sr-only">Speeldata en tickets</h3>
               <ul className="ticketblok__dagen">
                 {dagen.map((d) => (
                   <li key={d.datum} className={d.uitverkocht ? 'dagvak dagvak--uitverkocht' : 'dagvak'}>
@@ -147,27 +148,30 @@ export function VoorstellingDetail({
                   </details>
                 )}
               </div>
-            </div>
+            </section>
           )}
 
           {intro && intro.length > 0 && (
-            inklappen ? (
-              <LeesMeer>
-                <Tekst value={intro} />
-              </LeesMeer>
-            ) : (
-              <Tekst value={intro} />
-            )
+            <section className="voorstelling__intro" aria-labelledby="intro-titel">
+              <h3 id="intro-titel" className="sr-only">Over het stuk</h3>
+              {inklappen ? (
+                <LeesMeer>
+                  <Tekst value={intro} kopNiveau={4} />
+                </LeesMeer>
+              ) : (
+                <Tekst value={intro} kopNiveau={4} />
+              )}
+            </section>
           )}
         </div>
 
         {toonTickets && ticketLink && <Ticketbalk href={ticketLink} doelId="ticketblok-acties" />}
-      </article>
+      </section>
 
       {spelers.length > 0 && (
-        <section className="acteurs-band" id="cast">
+        <section className="acteurs-band" id="cast" aria-labelledby="acteurs-titel">
           <div className="acteurs">
-            <h2 className="bandtitel">De acteurs</h2>
+            <h2 id="acteurs-titel" className="bandtitel">De acteurs</h2>
             <ul className="acteurs__lijst">
               {spelers.map((s) => {
                 const naam = [s.voornaam, s.achternaam].filter(Boolean).join(' ')

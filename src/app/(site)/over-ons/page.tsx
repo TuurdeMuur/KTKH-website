@@ -14,8 +14,8 @@ export default async function OverOnsPage() {
   const data = (await sanityFetch<OverOns | null>(OVER_ONS_QUERY)) ?? {}
 
   return (
-    <div className="pagina">
-      <h1 className="paginatitel">{data.titel || 'Over ons'}</h1>
+    <section className="pagina" aria-labelledby="over-ons-titel">
+      <h2 id="over-ons-titel" className="paginatitel">{data.titel || 'Over ons'}</h2>
       {data.afbeelding?.asset && (
         <Image
           className="pagina__foto"
@@ -28,10 +28,10 @@ export default async function OverOnsPage() {
         />
       )}
       {data.tekst?.length ? (
-        <Tekst value={data.tekst} />
+        <Tekst value={data.tekst} kopNiveau={3} />
       ) : (
         <p>Het Koninklijk Toneelgezelschap Knokke-Heist brengt al sinds 1907 toneel in Knokke-Heist.</p>
       )}
-    </div>
+    </section>
   )
 }

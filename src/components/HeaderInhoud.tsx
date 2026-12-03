@@ -51,17 +51,20 @@ export function HeaderInhoud({ticketLink, sociaal}: Props) {
       <div className="header__inner container">
         <Sociaal links={sociaal} className="header__sociaal" />
 
-        <nav className="header__nav header__nav--links" aria-label="Hoofdmenu">
-          {LINKS_LINKS.map(navLink)}
-        </nav>
-
-        <Link href="/" className="header__logo" aria-label="KTKH, naar de homepagina">
-          <PrimairLogo className="header__logo-groot" />
-          <Kroon className="header__logo-klein" />
+        {/* Het logo is de h1 van elke pagina: de naam is enkel voor schermlezers en de outline. */}
+        <Link href="/" className="header__logo">
+          <h1 className="sr-only">Koninklijk Toneelgezelschap Knokke-Heist</h1>
+          <span aria-hidden="true" className="header__logo-beeld">
+            <PrimairLogo className="header__logo-groot" />
+            <Kroon className="header__logo-klein" />
+          </span>
         </Link>
 
-        <nav className="header__nav header__nav--rechts" aria-label="Meer">
-          {LINKS_RECHTS.map(navLink)}
+        {/* Eén menu; de twee helften staan links en rechts van het logo (via CSS grid). */}
+        <nav className="header__hoofdmenu" aria-labelledby="hoofdmenu-titel">
+          <h2 id="hoofdmenu-titel" className="sr-only">Hoofdmenu</h2>
+          <div className="header__nav header__nav--links">{LINKS_LINKS.map(navLink)}</div>
+          <div className="header__nav header__nav--rechts">{LINKS_RECHTS.map(navLink)}</div>
         </nav>
 
         <div className="header__acties">
@@ -92,7 +95,8 @@ export function HeaderInhoud({ticketLink, sociaal}: Props) {
               <SluitIcoon />
             </button>
           </div>
-          <nav className="mobiel-menu__nav">
+          <nav className="mobiel-menu__nav" aria-labelledby="mobiel-menu-titel">
+            <h2 id="mobiel-menu-titel" className="sr-only">Menu</h2>
             {MOBIEL_MENU.map(({href, label}) => (
               <Link key={href} href={href} onClick={() => setMenuOpen(false)}>
                 {label}

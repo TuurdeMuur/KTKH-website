@@ -20,6 +20,7 @@ export async function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
+        <h2 className="sr-only">Over KTKH en contact</h2>
         <Kroon className="footer__kroon" />
         <p className="footer__naam">Koninklijk Toneelgezelschap Knokke-Heist</p>
         <p className="footer__sinds">Sinds 1907</p>
@@ -30,7 +31,8 @@ export async function Footer() {
           </a>
         )}
 
-        <nav className="footer__nav">
+        <nav className="footer__nav" aria-labelledby="footermenu-titel">
+          <h3 id="footermenu-titel" className="sr-only">Snel naar</h3>
           <Link href="/">Home</Link>
           <Link href="/archief">Archief</Link>
           <Link href="/over-ons">Over ons</Link>

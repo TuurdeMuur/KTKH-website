@@ -21,6 +21,7 @@ export function VorigeStukken({stukken}: {stukken: VoorstellingRecent[]}) {
     <section className="vorige">
       <h2 className="sectietitel">Ontdek onze vorige stukken</h2>
 
+      <article>
       <Link href={`/voorstellingen/${uitgelicht.slug}`} className="uitgelicht">
         <div className="uitgelicht__poster">
           <Poster poster={uitgelicht.poster} titel={uitgelicht.titel} breedte={400} sizes="(max-width: 760px) 40vw, 200px" />
@@ -36,16 +37,19 @@ export function VorigeStukken({stukken}: {stukken: VoorstellingRecent[]}) {
           <span className="uitgelicht__link">Bekijk dit stuk →</span>
         </div>
       </Link>
+      </article>
 
       {andere.length > 0 && (
         <ul className="vorige__andere">
           {andere.map((v) => (
             <li key={v._id}>
-              <Link href={`/voorstellingen/${v.slug}`} className="archief__item">
-                <Poster poster={v.poster} titel={v.titel} breedte={300} sizes="(max-width: 600px) 30vw, 160px" />
-                <span className="archief__titel">{v.titel}</span>
-                <span className="archief__jaar">{jaarVan(v.eersteSpeeldag)}</span>
-              </Link>
+              <article>
+                <Link href={`/voorstellingen/${v.slug}`} className="archief__item">
+                  <Poster poster={v.poster} titel={v.titel} breedte={300} sizes="(max-width: 600px) 30vw, 160px" />
+                  <h3 className="archief__titel">{v.titel}</h3>
+                  <span className="archief__jaar">{jaarVan(v.eersteSpeeldag)}</span>
+                </Link>
+              </article>
             </li>
           ))}
         </ul>

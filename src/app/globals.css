@@ -39,7 +39,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2 { font-family: var(--font-titel); line-height: 1.1; font-weight: 700; text-transform: uppercase; }
+h1, h2, h3 { font-family: var(--font-titel); line-height: 1.1; font-weight: 700; text-transform: uppercase; }
 a { color: var(--kleur-knop); }
 img { max-width: 100%; }
 
@@ -80,6 +80,8 @@ img { max-width: 100%; }
 }
 .header__sociaal { grid-area: sociaal; }
 .header__logo { grid-area: logo; text-decoration: none; display: flex; justify-content: center; }
+.header__logo-beeld { display: flex; }
+.header__hoofdmenu { display: contents; }
 .header__acties { grid-area: acties; display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; }
 .header__nav { display: none; }
 .header__logo-groot { display: none; }
@@ -201,7 +203,7 @@ body { overflow-x: clip; }
 /* Tekst uit het CMS */
 .tekst { font-size: 1rem; max-width: 70ch; margin-top: 1rem; }
 .tekst p { margin: 0 0 1rem; }
-.tekst h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
+.tekst :is(h2, h3, h4) { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
 .tekst__foto { margin: 1.5rem 0; }
 .tekst__foto img { border-radius: var(--radius); }
 .tekst__foto figcaption { font-size: 0.85rem; color: var(--kleur-zacht); margin-top: 0.4rem; }
@@ -232,7 +234,7 @@ body { overflow-x: clip; }
 .archief__item { display: flex; flex-direction: column; gap: 0.2rem; text-decoration: none; color: var(--kleur-tekst); }
 .archief__item .poster { transition: transform 0.15s ease, box-shadow 0.15s ease; margin-bottom: 0.6rem; }
 .archief__item:hover .poster { transform: translateY(-4px); box-shadow: 0 10px 26px rgb(0 0 0 / 0.18); }
-.archief__titel { font-weight: 700; text-transform: uppercase; font-size: 0.9rem; }
+.archief__titel { margin: 0; font-weight: 700; text-transform: uppercase; font-size: 0.9rem; }
 .archief__jaar { color: var(--kleur-zacht); font-size: 0.85rem; }
 
 .leeg { text-align: center; padding: 3rem 0; }

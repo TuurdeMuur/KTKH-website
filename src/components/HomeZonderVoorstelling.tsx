@@ -23,7 +23,7 @@ export function HomeZonderVoorstelling({home, instellingen, recent}: Props) {
     <div className="home-leeg">
       <section className="welkom">
         <div className="welkom__tekst">
-          <h1 className="paginatitel">{titel}</h1>
+          <h2 className="paginatitel">{titel}</h2>
           {home?.welkomTekst?.length ? (
             <Tekst value={home.welkomTekst} />
           ) : (
@@ -54,6 +54,7 @@ export function HomeZonderVoorstelling({home, instellingen, recent}: Props) {
       <section className="aankondiging">
         <KalenderIcoon className="aankondiging__icoon" />
         <div>
+          <h2 className="sr-only">Volgende voorstelling</h2>
           <p className="aankondiging__tekst">{aankondiging}</p>
           {(instellingen?.facebook || instellingen?.instagram) && (
             <p className="aankondiging__volg">
@@ -79,11 +80,13 @@ export function HomeZonderVoorstelling({home, instellingen, recent}: Props) {
           <ul className="archief archief--recent">
             {recent.map((v) => (
               <li key={v._id}>
-                <Link href={`/voorstellingen/${v.slug}`} className="archief__item">
-                  <Poster poster={v.poster} titel={v.titel} breedte={400} sizes="(max-width: 600px) 50vw, 250px" />
-                  <span className="archief__titel">{v.titel}</span>
-                  <span className="archief__jaar">{jaarVan(v.eersteSpeeldag)}</span>
-                </Link>
+                <article>
+                  <Link href={`/voorstellingen/${v.slug}`} className="archief__item">
+                    <Poster poster={v.poster} titel={v.titel} breedte={400} sizes="(max-width: 600px) 50vw, 250px" />
+                    <h3 className="archief__titel">{v.titel}</h3>
+                    <span className="archief__jaar">{jaarVan(v.eersteSpeeldag)}</span>
+                  </Link>
+                </article>
               </li>
             ))}
           </ul>

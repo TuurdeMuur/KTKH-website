@@ -13,14 +13,14 @@ export default async function ContactPage() {
   const i = (await sanityFetch<Instellingen | null>(INSTELLINGEN_QUERY)) ?? {}
 
   return (
-    <div className="pagina">
-      <h1 className="paginatitel">Contact</h1>
+    <section className="pagina" aria-labelledby="contact-titel">
+      <h2 id="contact-titel" className="paginatitel">Contact</h2>
       <Tekst value={i.contactIntro} />
 
       <div className="contact">
         {(i.email || i.telefoon || i.adres) && (
           <section>
-            <h2 className="sectietitel">Schrijf ons</h2>
+            <h3 className="sectietitel">Schrijf ons</h3>
             {i.email && (
               <p>
                 <a href={`mailto:${i.email}`}>{i.email}</a>
@@ -36,17 +36,17 @@ export default async function ContactPage() {
         )}
         {i.speelplaats && (
           <section>
-            <h2 className="sectietitel">Waar spelen we?</h2>
+            <h3 className="sectietitel">Waar spelen we?</h3>
             <p className="meerdere-regels">{i.speelplaats}</p>
           </section>
         )}
         {(i.facebook || i.instagram || i.x) && (
           <section>
-            <h2 className="sectietitel">Volg ons</h2>
+            <h3 className="sectietitel">Volg ons</h3>
             <Sociaal links={i} className="sociaal--groot" />
           </section>
         )}
       </div>
-    </div>
+    </section>
   )
 }

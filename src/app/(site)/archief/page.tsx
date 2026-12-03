@@ -27,14 +27,15 @@ export default async function ArchiefPage() {
   let teller = 0
 
   return (
-    <>
-      <h1 className="paginatitel">Archief</h1>
+    <section aria-labelledby="archief-titel">
+      <h2 id="archief-titel" className="paginatitel">Archief</h2>
       {voorstellingen.length === 0 ? (
         <p>Er staan nog geen voorstellingen in het archief.</p>
       ) : (
         <>
           {jaren.length > 3 && (
-            <nav aria-label="Spring naar jaar">
+            <nav aria-labelledby="jaren-titel">
+              <h3 id="jaren-titel" className="sr-only">Spring naar jaar</h3>
               <ul className="archief-jaren">
                 {jaren.map((jaar) => (
                   <li key={jaar}>
@@ -45,13 +46,14 @@ export default async function ArchiefPage() {
             </nav>
           )}
           {jaren.map((jaar) => (
-            <section key={jaar} id={`jaar-${jaar}`} className="archief-jaar">
-              <h2 className="archief-jaar__titel">{jaar}</h2>
+            <section key={jaar} id={`jaar-${jaar}`} className="archief-jaar" aria-labelledby={`jaar-${jaar}-titel`}>
+              <h3 id={`jaar-${jaar}-titel`} className="archief-jaar__titel">{jaar}</h3>
               <ul className="archief">
                 {perJaar.get(jaar)!.map((v) => {
                   const priority = teller++ < 4
                   return (
                     <li key={v._id}>
+                      <article>
                       <Link href={`/voorstellingen/${v.slug}`} className="archief__item">
                         <Poster
                           poster={v.poster}
@@ -60,8 +62,9 @@ export default async function ArchiefPage() {
                           sizes="(max-width: 600px) 50vw, 250px"
                           priority={priority}
                         />
-                        <span className="archief__titel">{v.titel}</span>
+                        <h4 className="archief__titel">{v.titel}</h4>
                       </Link>
+                      </article>
                     </li>
                   )
                 })}
@@ -70,6 +73,6 @@ export default async function ArchiefPage() {
           ))}
         </>
       )}
-    </>
+    </section>
   )
 }
