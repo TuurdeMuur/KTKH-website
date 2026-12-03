@@ -48,11 +48,11 @@ export const structure: StructureResolver = (S) => {
         ),
       S.divider(),
       S.listItem()
-        .title('Actieve spelers')
+        .title('Actieve leden')
         .icon(UserIcon)
         .child(
           S.documentList()
-            .title('Actieve spelers')
+            .title('Actieve leden')
             .schemaType('speler')
             .apiVersion('2025-10-01')
             .filter('_type == "speler" && status != "nonactief"')
@@ -60,20 +60,20 @@ export const structure: StructureResolver = (S) => {
             .initialValueTemplates([S.initialValueTemplateItem('speler')]),
         ),
       S.listItem()
-        .title('Oud-spelers')
+        .title('Oud-leden')
         .icon(ClockIcon)
         .child(
           S.documentList()
-            .title('Oud-spelers')
+            .title('Oud-leden')
             .schemaType('speler')
             .apiVersion('2025-10-01')
             .filter('_type == "speler" && status == "nonactief"')
             .defaultOrdering([{field: 'achternaam', direction: 'asc'}]),
         ),
       S.listItem()
-        .title('Alle spelers')
+        .title('Alle leden')
         .icon(UsersIcon)
-        .child(S.documentTypeList('speler').title('Alle spelers')),
+        .child(S.documentTypeList('speler').title('Alle leden')),
       S.divider(),
       // Pagina's waarvan er maar één bestaat: meteen het formulier openen.
       S.listItem()

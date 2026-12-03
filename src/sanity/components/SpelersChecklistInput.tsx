@@ -5,7 +5,7 @@
  *
  * - Bij een komende voorstelling worden enkel de actieve spelers getoond.
  * - Bij een voorstelling in het verleden (oude stukken invoeren) worden alle spelers getoond.
- * - Met de schakelaar "Toon ook oud-spelers" kan je dat altijd zelf wijzigen.
+ * - Met de schakelaar "Toon ook oud-leden" kan je dat altijd zelf wijzigen.
  */
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {
@@ -140,7 +140,7 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
       <Flex align="center" gap={3} padding={3}>
         <Spinner muted />
         <Text muted size={1}>
-          Spelers laden…
+          Leden laden…
         </Text>
       </Flex>
     )
@@ -152,31 +152,31 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
         <Box flex={1} style={{minWidth: 200}}>
           <TextInput
             icon={SearchIcon}
-            placeholder="Zoek een speler…"
+            placeholder="Zoek een lid…"
             value={zoekterm}
             onChange={(e) => setZoekterm(e.currentTarget.value)}
           />
         </Box>
         <Flex as="label" align="center" gap={2}>
           <Switch checked={toonOudSpelers} onChange={() => setToonOudSpelers((v) => !v)} />
-          <Text size={1}>Toon ook oud-spelers</Text>
+          <Text size={1}>Toon ook oud-leden</Text>
         </Flex>
       </Flex>
 
       <Text size={1} muted>
         {geselecteerd.size === 0
           ? 'Nog niemand aangevinkt.'
-          : `${geselecteerd.size} speler${geselecteerd.size === 1 ? '' : 's'} aangevinkt.`}
+          : `${geselecteerd.size} ${geselecteerd.size === 1 ? 'speler' : 'spelers'} aangevinkt.`}
       </Text>
 
       {spelers.length === 0 ? (
         <Card padding={4} radius={2} tone="caution" border>
           <Stack gap={3}>
             <Text size={1} weight="semibold">
-              Er zijn nog geen spelers.
+              Er zijn nog geen leden.
             </Text>
             <Text size={1}>
-              Maak eerst spelers aan en klik telkens op &quot;Publiceren&quot;. Daarna verschijnen ze hier om aan
+              Maak eerst leden aan (via "Actieve leden" in het menu links) en klik telkens op &quot;Publiceren&quot;. Daarna verschijnen ze hier om aan
               te vinken.
             </Text>
           </Stack>
@@ -184,8 +184,8 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
       ) : zichtbaar.length === 0 ? (
         <Card padding={4} radius={2} tone="caution" border>
           <Text size={1}>
-            Geen spelers gevonden.{' '}
-            {!toonOudSpelers && 'Zet "Toon ook oud-spelers" aan als je iemand zoekt die niet meer actief is.'}
+            Geen leden gevonden.{' '}
+            {!toonOudSpelers && 'Zet "Toon ook oud-leden" aan als je iemand zoekt die niet meer actief is.'}
           </Text>
         </Card>
       ) : (
@@ -252,7 +252,7 @@ export function SpelersChecklistInput(props: ArrayOfObjectsInputProps) {
               <AddIcon />
             </Text>
             <Text size={1} weight="medium">
-              Nieuwe speler aanmaken (opent in een nieuw tabblad)
+              Nieuw lid aanmaken (opent in een nieuw tabblad)
             </Text>
           </Flex>
         </IntentLink>

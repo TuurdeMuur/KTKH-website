@@ -1,17 +1,17 @@
 # Website KTKH
 
 Website van toneelvereniging KTKH, gebouwd met **Next.js** (de website) en **Sanity** (het CMS).
-Het CMS zit ingebouwd in de website op **`/studio`**: leden surfen naar `jouwsite.be/studio`, loggen in en kunnen meteen voorstellingen en spelers beheren.
+Het CMS zit ingebouwd in de website op **`/studio`**: leden surfen naar `jouwsite.be/studio`, loggen in en kunnen meteen voorstellingen en leden beheren.
 
 ## Wat zit erin?
 
 **In het CMS (`/studio`)**
 
 - **Voorstellingen**: titel, genre, eerste speeldag (een donderdag; vrijdag en zaterdag worden automatisch berekend), uitverkocht per dag (do/vr/za, manueel aan te vinken), regisseur, schrijver, introtekst, ticketlink en poster (A3).
-- **Spelers**: voornaam, achternaam, profielfoto, lid sinds (optioneel) en status. Zet je een speler op "Niet meer actief", dan moet je kiezen tussen *gestopt* of *overleden*.
-- **Spelers kiezen bij een voorstelling** gaat met aanvinkvakjes. Bij een komend stuk zie je enkel actieve spelers; bij een oud stuk (datum in het verleden) zie je iedereen. Met de schakelaar "Toon ook oud-spelers" kan je dat altijd wijzigen.
+- **Leden** (in de code nog het type `speler`): voornaam, achternaam, profielfoto, lid sinds (optioneel) en status. Ook leden die niet op het podium staan (bv. decorbouwers) horen hier. Zet je een lid op "Niet meer actief", dan moet je kiezen tussen *gestopt* of *overleden*.
+- **Spelers kiezen bij een voorstelling** gaat met aanvinkvakjes. Bij een komend stuk zie je enkel actieve leden; bij een oud stuk (datum in het verleden) zie je iedereen. Met de schakelaar "Toon ook oud-leden" kan je dat altijd wijzigen.
 - **Over ons** en **Contact & sociale media**: elk één formulier. De sociale-medialinks verschijnen automatisch in de header.
-- Het menu links is opgedeeld in *Komende voorstellingen*, *Archief*, *Actieve spelers*, *Oud-spelers* en *Alle spelers*. De Studio staat in het Nederlands.
+- Het menu links is opgedeeld in *Komende voorstellingen*, *Archief*, *Actieve leden*, *Oud-leden* en *Alle leden*. De Studio staat in het Nederlands.
 
 **Op de website**
 
@@ -65,7 +65,7 @@ npm run dev
 - Website: <http://localhost:3000>
 - CMS: <http://localhost:3000/studio>
 
-Maak eerst een paar spelers aan (en klik op **Publiceren**), daarna een voorstelling.
+Maak eerst een paar leden aan (en klik op **Publiceren**), daarna een voorstelling.
 
 ### 5. Online zetten met Vercel
 

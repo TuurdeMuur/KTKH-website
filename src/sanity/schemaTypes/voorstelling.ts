@@ -185,7 +185,7 @@ export const voorstelling = defineType({
       name: 'spelers',
       title: 'Spelers',
       type: 'array',
-      description: 'Vink de spelers aan die meespelen. Vul eventueel hun rol in.',
+      description: 'Vink de leden aan die meespelen in dit stuk. Vul eventueel hun rol in.',
       of: [
         defineArrayMember({
           name: 'castlid',

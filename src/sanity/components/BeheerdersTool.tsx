@@ -28,7 +28,7 @@ export function BeheerdersTool() {
           <Stack gap={4}>
             <Text weight="semibold">Welke rol geef je?</Text>
             <Text size={1}>
-              <strong>Editor</strong>: kan voorstellingen, spelers en pagina&apos;s toevoegen, aanpassen en
+              <strong>Editor</strong>: kan voorstellingen, leden en pagina&apos;s toevoegen, aanpassen en
               publiceren. Dit is de juiste rol voor de meeste leden.
             </Text>
             <Text size={1}>

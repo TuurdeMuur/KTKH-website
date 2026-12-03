@@ -3,7 +3,7 @@ import {defineField, defineType} from 'sanity'
 
 export const speler = defineType({
   name: 'speler',
-  title: 'Speler',
+  title: 'Lid',
   type: 'document',
   icon: UserIcon,
   fields: [
@@ -57,7 +57,7 @@ export const speler = defineType({
     }),
     defineField({
       name: 'redenNonActief',
-      title: 'Waarom is deze speler niet meer actief?',
+      title: 'Waarom is dit lid niet meer actief?',
       type: 'string',
       options: {
         list: [
@@ -72,7 +72,7 @@ export const speler = defineType({
       validation: (rule) =>
         rule.custom((reden, context) => {
           if (context.document?.status === 'nonactief' && !reden) {
-            return 'Kies of de speler gestopt of overleden is.'
+            return 'Kies of het lid gestopt of overleden is.'
           }
           return true
         }),
@@ -98,7 +98,7 @@ export const speler = defineType({
       lidSinds: 'lidSinds',
     },
     prepare({voornaam, achternaam, media, status, reden, lidSinds}) {
-      const naam = [voornaam, achternaam].filter(Boolean).join(' ') || 'Nieuwe speler'
+      const naam = [voornaam, achternaam].filter(Boolean).join(' ') || 'Nieuw lid'
       const info =
         status === 'nonactief'
           ? reden === 'overleden'
